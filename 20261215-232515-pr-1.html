@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Review: 20261215-232515-pr-1</title>
+  <style>
+code[class*=language-],pre[class*=language-]{color:#ccc;background:0 0;font-family:Consolas,Monaco,'Andale Mono','Ubuntu Mono',monospace;font-size:1em;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.5;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:1em;margin:.5em 0;overflow:auto}:not(pre)>code[class*=language-],pre[class*=language-]{background:#2d2d2d}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal}.token.block-comment,.token.cdata,.token.comment,.token.doctype,.token.prolog{color:#999}.token.punctuation{color:#ccc}.token.attr-name,.token.deleted,.token.namespace,.token.tag{color:#e2777a}.token.function-name{color:#6196cc}.token.boolean,.token.function,.token.number{color:#f08d49}.token.class-name,.token.constant,.token.property,.token.symbol{color:#f8c555}.token.atrule,.token.builtin,.token.important,.token.keyword,.token.selector{color:#cc99cd}.token.attr-value,.token.char,.token.regex,.token.string,.token.variable{color:#7ec699}.token.entity,.token.operator,.token.url{color:#67cdcc}.token.bold,.token.important{font-weight:700}.token.italic{font-style:italic}.token.entity{cursor:help}.token.inserted{color:green}
+  </style>
+  <style>
+/* Deep Review — canonical stylesheet
+ * Inlined into each generated HTML file by the beautify-review skill.
+ * Edit this file to change the look of all future reviews.
+ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  color: #1f2937;
+  background: #f8f9fb;
+  margin: 0;
+  padding: 2rem 1rem;
+}
+main { max-width: 900px; margin: 0 auto; }
+h1 { font-size: 1.6rem; margin-bottom: 0.5rem; color: #111827; }
+h2 { font-size: 1.35rem; margin-top: 2.5rem; margin-bottom: 1rem; color: #111827; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.4rem; }
+h3 { font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.8rem; }
+hr { border: none; border-top: 2px solid #e5e7eb; margin: 2rem 0; }
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace; font-size: 0.85em; background: #f3f4f6; padding: 0.15em 0.35em; border-radius: 4px; }
+
+/* Code blocks — override Prism defaults */
+pre { margin: 0 !important; border-radius: 0 0 8px 8px !important; }
+pre[class*="language-"] { font-size: 0.78rem; line-height: 1.3; }
+pre code { background: none; padding: 0; }
+
+/* Report metadata table */
+.meta-table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+.meta-table td { padding: 0.35rem 0.6rem; border: 1px solid #e5e7eb; vertical-align: top; }
+.meta-table td:first-child { font-weight: 600; width: 140px; background: #f9fafb; white-space: nowrap; }
+
+/* Cards — every section and finding lives in a card */
+.card { border-radius: 10px; padding: 1.2rem 1.4rem; margin-bottom: 1.2rem; }
+.card-neutral { background: #f1f3f5; border: 1px solid #d5d9e0; }
+.card-critical { background: #ffeef0; border: 1px solid #f5c6cb; }
+.card-important { background: #fff0e0; border: 1px solid #f5d9a8; }
+.card-suggestion { background: #f0f6ff; border: 1px solid #c7d9f5; }
+.card-design { background: #f0faf4; border: 1px solid #b7e4c7; }
+
+/* Severity section headings — colored to match their cards */
+.section-critical { color: #9b1c1c; }
+.section-important { color: #92400e; }
+.section-suggestion { color: #1e40af; }
+.section-design { color: #065f46; }
+
+/* Agent attribution pills */
+.pill { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 0.15em 0.55em; border-radius: 999px; margin-right: 0.3em; vertical-align: middle; letter-spacing: 0.01em; }
+.pill-claude { background: #e9d5ff; color: #6b21a8; }
+.pill-codex { background: #d1fae5; color: #065f46; }
+.pill-gemini { background: #ffe4e6; color: #9f1239; }
+.pill-qwen { background: #fed7aa; color: #9a3412; }
+.pill-gemma { background: #fef9c3; color: #854d0e; }
+.pill-glm { background: #cffafe; color: #155e75; }
+
+/* Finding titles */
+.finding-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.6rem; line-height: 1.4; }
+.finding-num { font-weight: 800; }
+.pass-tag, .title-note { font-weight: 400; color: #6b7280; }
+
+/* Code file header — dark bar above each source code block.
+ * The filename is a GitHub permalink to the displayed line range.
+ * Text color is light gray (#adbac7) for the bar, green (#7ee787)
+ * for the hyperlink — matching GitHub's dark-mode file header. */
+.code-file-header { background: #2d333b; color: #adbac7; font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace; font-size: 0.75rem; padding: 0.4rem 0.9rem; border-radius: 8px 8px 0 0; margin-top: 0.8rem; }
+.code-file-header a { color: #7ee787; }
+.code-file-header a:hover { text-decoration: underline; }
+
+/* Line numbers (CSS counters) and line highlighting */
+.code-line { display: block; }
+.code-line::before {
+  content: counter(line);
+  counter-increment: line;
+  display: inline-block;
+  width: 3em;
+  margin-right: 0.8em;
+  padding-right: 0.5em;
+  text-align: right;
+  color: #636e7b;
+  border-right: 1px solid #3d4556;
+  user-select: none;
+}
+.line-hl { background: rgba(255, 199, 0, 0.18); }
+
+/* Pilcrow anchor links — hidden until parent is hovered */
+.pilcrow { color: #d1d5db; text-decoration: none; font-weight: 400; margin-left: 0.4em; opacity: 0; transition: opacity 0.15s; }
+h2:hover .pilcrow, h3:hover .pilcrow, .finding-title:hover .pilcrow { opacity: 1; }
+.pilcrow:hover { color: #6b7280; text-decoration: none; }
+
+/* Tables written directly in a section body. parseTable classes only the
+ * Retro and Summary tables, so every other one arrives unclassed. */
+table:not([class]) { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.9rem; }
+table:not([class]) th, table:not([class]) td { padding: 0.45rem 0.7rem; border: 1px solid #e5e7eb; text-align: left; vertical-align: top; }
+table:not([class]) th { background: #f3f4f6; font-weight: 600; }
+table:not([class]) tr:nth-child(even) { background: #f9fafb; }
+/* A long path or job name offers no break of its own, so one cell can push
+ * the whole page into a horizontal scroll. Let those tokens wrap. */
+table:not([class]) code { overflow-wrap: anywhere; }
+
+/* Collapsible folds, for the bulk detail a report keeps out of the way */
+details { margin: 0.8rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+
+/* Agent retro summary table */
+.retro-table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; font-size: 0.9rem; table-layout: fixed; }
+.retro-table th, .retro-table td { padding: 0.45rem 0.7rem; border: 1px solid #e5e7eb; text-align: left; }
+.retro-table th { background: #f3f4f6; font-weight: 600; }
+.retro-table tr:nth-child(even) { background: #f9fafb; }
+
+/* Supply-chain Summary table — first column gets breathing room,
+ * numeric middle columns center, header keeps its label on one line. */
+.summary-table { width: 100%; border-collapse: collapse; margin: 0.4rem 0 0.8rem; font-size: 0.92rem; }
+.summary-table th, .summary-table td {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #d5d9e0;
+  vertical-align: top;
+  text-align: left;
+}
+.summary-table th { background: rgba(255, 255, 255, 0.65); font-weight: 600; white-space: nowrap; }
+.summary-table td:first-child { min-width: 11rem; white-space: nowrap; }
+.summary-table th:not(:first-child):not(:last-child),
+.summary-table td:not(:first-child):not(:last-child) { text-align: center; }
+
+/* Lists and paragraphs inside cards */
+.card ul, .card ol { margin: 0.4rem 0; padding-left: 1.5rem; }
+.card li { margin-bottom: 0.3rem; }
+.card p { margin: 0.5rem 0; }
+.card p:first-child { margin-top: 0; }
+
+/* Supply-chain issue rows — used by issueList for bullets that
+ * uniformly start with a `file:line` reference. The location renders
+ * in a dark bar above the description so the eye picks up the path
+ * separately from the prose. */
+.issue-list { margin: 0.6rem 0; }
+.issue-row {
+  margin-bottom: 0.7rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.55);
+}
+.issue-loc {
+  background: #2d333b;
+  color: #adbac7;
+  padding: 0.3rem 0.7rem;
+  font-family: "SF Mono", "Fira Code", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+}
+.issue-loc a { color: #7ee787; text-decoration: none; }
+.issue-loc a:hover { text-decoration: underline; }
+.issue-loc code { background: none; padding: 0; color: inherit; font-size: 1em; }
+.issue-desc { padding: 0.55rem 0.8rem; }
+.issue-desc code { font-size: 0.85em; }
+
+/* Verdict highlight in metadata table */
+.verdict { font-weight: 700; }
+
+/* GitHub reference tooltips — shown on hover for #N links */
+.gh-tooltip {
+  position: absolute;
+  background: #1f2328;
+  color: #e6edf3;
+  padding: 0.55em 0.75em;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  max-width: 380px;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.28);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.gh-tooltip-state {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15em 0.5em;
+  border-radius: 999px;
+  margin-right: 0.4em;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+.gh-state-open { background: #238636; color: #fff; }
+.gh-state-closed { background: #848d97; color: #fff; }
+.gh-state-merged { background: #8957e5; color: #fff; }
+.gh-tooltip-title { vertical-align: baseline; }
+
+/* Mobile */
+@media (max-width: 640px) {
+  body { padding: 1rem 0.5rem; }
+  .card { padding: 0.9rem 1rem; }
+  pre code { font-size: 0.72rem; }
+}
+
+/* Reproducers and patches, collapsed so a long block keeps the next finding on screen */
+details.fold { margin: 0.8rem 0; border: 1px solid #d0d7de; border-radius: 8px; overflow: hidden; }
+details.fold > summary { cursor: pointer; padding: 0.45rem 0.9rem; font-size: 0.8rem; font-weight: 600; color: #57606a; background: #f6f8fa; user-select: none; }
+details.fold > summary:hover { background: #eef1f4; }
+details.fold[open] > summary { border-bottom: 1px solid #d0d7de; }
+details.fold pre { border-radius: 0 !important; }
+details.fold .code-file-header { margin-top: 0; border-radius: 0; }
+
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Deep Review: 20261215-232515-pr-1</h1>
+
+    <table class="meta-table">
+      <tr><td>Date</td><td>2026-12-15 23:25</td></tr>
+      <tr><td>Repo</td><td><a href="https://github.com/jandubois/kine">jandubois/kine</a></td></tr>
+      <tr><td>Round</td><td>1 (of target)</td></tr>
+      <tr><td>Author</td><td><a href="https://github.com/jandubois">@jandubois</a></td></tr>
+      <tr><td>PR</td><td><a href="https://github.com/jandubois/kine/pull/1" class="gh-ref" data-title="Keep sqllog currentRev from falling behind concurrent writes" data-state="open" data-type="pr">#1</a> — Keep sqllog currentRev from falling behind concurrent writes</td></tr>
+      <tr><td>Branch</td><td><code>sqllog-monotonic-current-rev</code></td></tr>
+      <tr><td>Commits</td><td><a href="https://github.com/jandubois/kine/commit/d651eba"><code>d651eba</code></a> Keep sqllog currentRev from falling behind concurrent writes</td></tr>
+      <tr><td>Review SHA</td><td><a href="https://github.com/jandubois/kine/commit/d651eba1487fdab88a08cdaafbffb8276fd60de6"><code>d651eba1487fdab88a08cdaafbffb8276fd60de6</code></a></td></tr>
+      <tr><td>Reviewers</td><td><span class="pill pill-claude">Claude Opus 5.5</span> (effort: high), <span class="pill pill-codex">Codex GPT 6.3 Astra</span> (effort: high), <span class="pill pill-gemini">Gemini 3.1 Pro</span> (effort: default), <span class="pill pill-gemini">Gemini 3.5 Flash</span> (effort: default)</td></tr>
+      <tr><td>Verdict</td><td><span class="verdict">Merge with fixes</span> &mdash; the monotonic helper is correct, but dropping the old reset-on-conflict lets <code>Put</code> report success without storing the value when several kine servers share a database</td></tr>
+      <tr><td>Wall-clock time</td><td><code>17 min 21 s</code></td></tr>
+    </table>
+
+    <hr>
+
+    <hr>
+    <h2 id="executive-summary">Executive Summary <a href="#executive-summary" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p>The PR makes <code>SQLLog.currentRev</code> monotonic at both update sites, which fixes the race in <a href="https://github.com/jandubois/kine/issues/890" class="gh-ref">#890</a> and the shared-database lag. But master&#39;s <code>Append</code> reset <code>currentRev</code> to 0 after a lost conditional insert, and <code>Create</code>&#39;s conflict path relied on that reset to read a fresh revision from the database. Without it, <code>Put</code> on a key that another kine server just wrote can report success without storing the value. A two-branch fix in <code>Create</code> closes the hole, and three tests cover the gaps.</p>
+    </div>
+    <hr>
+    <h2 id="critical-issues" class="section-critical">Critical Issues <a href="#critical-issues" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-critical">
+    <p>None.</p>
+    </div>
+    <hr>
+    <h2 id="important-issues" class="section-important">Important Issues <a href="#important-issues" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-important" data-file="pkg/logstructured/sqllog/sql.go">
+      <div class="finding-title" id="I1">
+        <span class="finding-num">I1.</span> A conflicting create now returns the cached revision, so <code>Put</code> can report success without storing the value <span class="pill pill-codex">Codex GPT 6.3 Astra</span><a href="#I1" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql.go#L754-L766">pkg/logstructured/sqllog/sql.go</a></div>
+      <pre data-start="754" data-line="759-761"><code class="language-go">	}
+
+	// notify the polling loop of the new revision.
+	s.notifyRevision(rev)
+
+	// currentRev may have moved ahead due to other inserts between when Insert returned
+	// and now; ensure that we don&#39;t roll it back if it has changed elsewhere.
+	s.advanceCurrentRev(rev)
+
+	return rev, nil
+}
+
+// advanceCurrentRev raises currentRev to rev, unless another insert or the</code></pre>
+    <p><code>Insert</code> returns <code>(0, nil)</code> when its conditional insert loses (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/drivers/generic/tx.go#L141-L143"><code>pkg/drivers/generic/tx.go:141-143</code></a>). On master, <code>Append</code> then ran <code>CompareAndSwap(loaded, 0)</code>, which reset <code>currentRev</code>, so <code>Create</code>&#39;s deferred <code>adjustRevision</code> read the database head. <code>advanceCurrentRev(0)</code> keeps the cached value. With several kine servers on one database, that value trails other servers&#39; writes until the next poll.</p>
+      <div class="code-file-header"><a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/drivers/generic/tx.go#L136-L148">pkg/drivers/generic/tx.go</a></div>
+      <pre data-start="136" data-line="141-143"><code class="language-go">		}
+		rows, err := res.RowsAffected()
+		if err != nil {
+			return 0, err
+		}
+		if rows == 0 {
+			return 0, nil
+		}
+		return res.LastInsertId()
+	}
+
+	err = t.queryRow(ctx, t.d.InsertReturningSQL, cols...).Scan(&amp;id)
+	if errors.Is(err, sql.ErrNoRows) {</code></pre>
+    <p><code>Put</code> reads the existing key at the revision that <code>Create</code> returns (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/server/put.go#L28"><code>pkg/server/put.go:28</code></a>). It gets the older row, updates with that row&#39;s <code>ModRevision</code>, loses the compare, and ignores the failed update (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/server/put.go#L35"><code>put.go:35</code></a>). So the client sees success while the database keeps the other server&#39;s value. A create-or-update Txn&#39;s failure response (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/server/update.go#L36-L38"><code>pkg/server/update.go:36-38</code></a>) and a failed create&#39;s header also report the stale revision. kube-apiserver writes through Txn (<code>OptimisticPut</code>), so it retries instead of losing data.</p>
+      <div class="code-file-header"><a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/server/put.go#L23-L40">pkg/server/put.go</a></div>
+      <pre data-start="23" data-line="28-35"><code class="language-go">	}
+
+	key := string(r.Key)
+	rev, err := l.backend.Create(ctx, key, r.Value, r.Lease)
+	if err == ErrKeyExists {
+		rev, kv, err = l.backend.Get(ctx, key, rev, false)
+		if err != nil {
+			return nil, err
+		}
+		if kv == nil {
+			return nil, ErrKeyExists
+		}
+		rev, _, _, err = l.backend.Update(ctx, key, r.Value, kv.ModRevision, r.Lease)
+		if !r.PrevKv {
+			kv = nil
+		}
+	}
+</code></pre>
+      <div class="code-file-header"><a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/server/update.go#L31-L43">pkg/server/update.go</a></div>
+      <pre data-start="31" data-line="36-38"><code class="language-go">		ok  bool
+		err error
+	)
+
+	if revision == 0 {
+		rev, err = l.backend.Create(ctx, key, value, lease)
+		if err == ErrKeyExists {
+			rev, kv, err = l.backend.Get(ctx, key, rev, false)
+		} else {
+			ok = true
+		}
+	} else {
+		rev, kv, ok, err = l.backend.Update(ctx, key, value, revision, lease)</code></pre>
+      <details class="fold">
+        <summary>Reproducer</summary>
+      <pre><code class="language-go">// Save as .scratch/put_test.go in a kine checkout; run:
+// go test -count=1 -v ./.scratch/put_test.go
+package probe
+
+import (
+	&quot;sync&quot;
+	&quot;testing&quot;
+	&quot;time&quot;
+
+	&quot;github.com/k3s-io/kine/pkg/drivers&quot;
+	&quot;github.com/k3s-io/kine/pkg/drivers/sqlite&quot;
+	&quot;github.com/k3s-io/kine/pkg/logstructured&quot;
+	&quot;github.com/k3s-io/kine/pkg/logstructured/sqllog&quot;
+	&quot;github.com/k3s-io/kine/pkg/server&quot;
+	pb &quot;go.etcd.io/etcd/api/v3/etcdserverpb&quot;
+)
+
+func TestPut(t *testing.T) {
+	ctx := t.Context()
+	var wg sync.WaitGroup
+	t.Cleanup(wg.Wait)
+	cfg := &amp;drivers.Config{
+		DataSourceName:   t.TempDir() + &quot;/db?&quot; + sqlite.DefaultParams,
+		CompactBatchSize: 100, PollInterval: time.Second, PollBatchSize: 500,
+	}
+	_, d, err := sqlite.NewVariant(ctx, &amp;wg, &quot;sqlite3&quot;, cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	l := sqllog.New(d, &amp;wg, cfg)
+	if err := l.Start(ctx); err != nil {
+		t.Fatal(err)
+	}
+	b := logstructured.New(l)
+	r, err := b.Create(ctx, &quot;/k&quot;, []byte(&quot;old&quot;), 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	w := b.Watch(ctx, 0)
+	&lt;-w.Eventc
+	// Another kine server writes the key; this server has not polled it yet.
+	peer, err := d.Insert(ctx, &quot;/k&quot;, false, false, r, 0, []byte(&quot;peer&quot;))
+	if err != nil || peer &lt;= r {
+		t.Fatal(peer, err)
+	}
+	cache, err := b.CurrentRevision(ctx)
+	if err != nil || cache != r {
+		t.Fatal(cache, err)
+	}
+	s := server.New(b, &quot;sqlite&quot;, time.Second, &quot;&quot;)
+	res, err := s.Put(ctx, &amp;pb.PutRequest{Key: []byte(&quot;/k&quot;), Value: []byte(&quot;new&quot;)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, kv, err := b.Get(ctx, &quot;/k&quot;, 0, false)
+	if err != nil || kv == nil {
+		t.Fatal(kv, err)
+	}
+	if string(kv.Value) != &quot;new&quot; {
+		t.Fatalf(&quot;cache=%d peer=%d successful Put=%d stored=%q&quot;, cache, peer, res.Header.Revision, kv.Value)
+	}
+}</code></pre>
+      <pre><code class="language-text">$ go test -count=1 -v ./.scratch/put_test.go
+=== RUN   TestPut
+time=&quot;2026-12-15T23:41:09-07:00&quot; level=info msg=&quot;Configuring sqlite3 database connection pooling: maxIdle=20, maxOpen=0, maxLifetime=0s, maxIdleTime=0s&quot;
+time=&quot;2026-12-15T23:41:09-07:00&quot; level=info msg=&quot;Kine built with sqlite from github.com/mattn/go-sqlite3 version 3.55.0&quot;
+time=&quot;2026-12-15T23:41:09-07:00&quot; level=info msg=&quot;Configuring database table schema and indexes, this may take a moment...&quot;
+time=&quot;2026-12-15T23:41:09-07:00&quot; level=info msg=&quot;Database tables and indexes are up to date&quot;
+time=&quot;2026-12-15T23:41:09-07:00&quot; level=info msg=&quot;Running startup VACUUM to reclaim disk space, this may take a moment...&quot;
+time=&quot;2026-12-15T23:41:09-07:00&quot; level=info msg=&quot;Startup VACUUM completed successfully&quot;
+    put_test.go:60: cache=2 peer=3 successful Put=3 stored=&quot;peer&quot;
+time=&quot;2026-12-15T23:41:09-07:00&quot; level=info msg=&quot;Closing database connections...&quot;
+--- FAIL: TestPut (0.01s)
+FAIL
+FAIL	command-line-arguments	0.406s
+FAIL
+$ git checkout ac8d921 -- pkg/logstructured/sqllog/sql.go
+$ go test -count=1 -v ./.scratch/put_test.go
+=== RUN   TestPut
+time=&quot;2026-12-15T23:41:10-07:00&quot; level=info msg=&quot;Configuring sqlite3 database connection pooling: maxIdle=20, maxOpen=0, maxLifetime=0s, maxIdleTime=0s&quot;
+time=&quot;2026-12-15T23:41:10-07:00&quot; level=info msg=&quot;Kine built with sqlite from github.com/mattn/go-sqlite3 version 3.55.0&quot;
+time=&quot;2026-12-15T23:41:10-07:00&quot; level=info msg=&quot;Configuring database table schema and indexes, this may take a moment...&quot;
+time=&quot;2026-12-15T23:41:10-07:00&quot; level=info msg=&quot;Database tables and indexes are up to date&quot;
+time=&quot;2026-12-15T23:41:10-07:00&quot; level=info msg=&quot;Running startup VACUUM to reclaim disk space, this may take a moment...&quot;
+time=&quot;2026-12-15T23:41:10-07:00&quot; level=info msg=&quot;Startup VACUUM completed successfully&quot;
+time=&quot;2026-12-15T23:41:10-07:00&quot; level=info msg=&quot;Closing database connections...&quot;
+--- PASS: TestPut (0.01s)
+PASS
+ok  	command-line-arguments	0.329s</code></pre>
+      </details>
+    <p>Fix: in both <code>ErrKeyExists</code> branches of <code>Create</code>, return the revision of a fresh database read instead of 0. Test both branches against a cache that trails the database.</p>
+      <details class="fold">
+        <summary>Patch</summary>
+      <pre><code class="language-diff">diff --git a/pkg/logstructured/logstructured.go b/pkg/logstructured/logstructured.go
+index e40d640..d91b034 100644
+--- a/pkg/logstructured/logstructured.go
++++ b/pkg/logstructured/logstructured.go
+@@ -101,7 +101,7 @@ func (l *LogStructured) Create(ctx context.Context, key string, value []byte, le
+ 		return 0, server.NewErrSQLInsertFailed(err)
+ 	}
+ 	if rev == 0 {
+-		_, event, err := l.get(ctx, key, 0, true, true)
++		readRev, event, err := l.get(ctx, key, 0, true, true)
+ 		if err != nil {
+ 			return 0, err
+ 		}
+@@ -109,7 +109,10 @@ func (l *LogStructured) Create(ctx context.Context, key string, value []byte, le
+ 			return 0, server.NewErrSQLInsertFailed(errors.New(&quot;create wrote no row and key is absent&quot;))
+ 		}
+ 		if !event.Delete {
+-			return 0, server.ErrKeyExists
++			// Return the revision of this read. The cached current revision can trail
++			// rows that another kine server wrote, and callers read the existing key
++			// at the revision we return.
++			return readRev, server.ErrKeyExists
+ 		}
+ 		createEvent.PrevKV.ModRevision = event.KV.ModRevision
+ 		rev, err = l.log.Append(ctx, createEvent)
+@@ -117,7 +120,12 @@ func (l *LogStructured) Create(ctx context.Context, key string, value []byte, le
+ 			return 0, server.NewErrSQLInsertFailed(err)
+ 		}
+ 		if rev == 0 {
+-			return 0, server.ErrKeyExists
++			// The recreate lost to another writer, so read the key&#39;s revision again.
++			readRev, _, err := l.get(ctx, key, 0, true, true)
++			if err != nil {
++				return 0, err
++			}
++			return readRev, server.ErrKeyExists
+ 		}
+ 	}
+ 	return rev, nil
+diff --git a/pkg/logstructured/logstructured_test.go b/pkg/logstructured/logstructured_test.go
+index c72dcda..373755f 100644
+--- a/pkg/logstructured/logstructured_test.go
++++ b/pkg/logstructured/logstructured_test.go
+@@ -86,3 +86,38 @@ func TestRecreateReturnsAppendRevision(t *testing.T) {
+ 		t.Fatalf(&quot;recreate returned revision %d, error %v; want revision 11&quot;, rev, err)
+ 	}
+ }
++
++// staleCacheLog models a create that conflicts with a row from another kine
++// server. The database is at revision 13, but the cached current revision is
++// still 12.
++type staleCacheLog struct {
++	Log
++	event *server.Event
++}
++
++func (l *staleCacheLog) Append(context.Context, *server.Event) (int64, error) {
++	return 0, nil
++}
++
++func (l *staleCacheLog) List(context.Context, string, string, int64, int64, bool, bool) (server.EventBatch, error) {
++	return server.EventBatch{CurrentRev: 13, Events: []*server.Event{l.event}}, nil
++}
++
++func (l *staleCacheLog) CurrentRevision(context.Context) (int64, error) {
++	return 12, nil
++}
++
++func TestCreateConflictReturnsReadRevision(t *testing.T) {
++	for name, deleted := range map[string]bool{&quot;existing key&quot;: false, &quot;failed recreate&quot;: true} {
++		t.Run(name, func(t *testing.T) {
++			l := New(&amp;staleCacheLog{event: &amp;server.Event{
++				Delete: deleted,
++				KV:     &amp;server.KeyValue{Key: &quot;/key&quot;, ModRevision: 13},
++			}})
++			rev, err := l.Create(t.Context(), &quot;/key&quot;, []byte(&quot;value&quot;), 0)
++			if err != server.ErrKeyExists || rev != 13 {
++				t.Fatalf(&quot;create returned revision %d, error %v; want revision 13, ErrKeyExists&quot;, rev, err)
++			}
++		})
++	}
++}</code></pre>
+      </details>
+    </div>
+    <div class="card card-important" data-file="pkg/logstructured/sqllog/sql.go">
+      <div class="finding-title" id="I2">
+        <span class="finding-num">I2.</span> The <code>poll()</code> hunk is untested <span class="pill pill-claude">Claude Opus 5.5</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span><a href="#I2" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql.go#L673-L685">pkg/logstructured/sqllog/sql.go</a></div>
+      <pre data-start="673" data-line="678-680"><code class="language-go">					logrus.Tracef(&quot;BROADCAST %s, revision=%d, delete=%v&quot;, event.KV.Key, event.KV.ModRevision, event.Delete)
+				}
+			}
+		}
+
+		if saveLast {
+			s.advanceCurrentRev(rev)
+			pollRevision = rev
+			if len(sequential) &gt; 0 {
+				result &lt;- server.EventBatch{CurrentRev: pollRevision, Events: sequential}
+			}
+		}
+	}</code></pre>
+    <p>With line 679 reverted to <code>s.currentRev.CompareAndSwap(pollRevision, rev)</code>, <code>go test -tags=test ./pkg/logstructured/... ./pkg/drivers/sqlite/...</code> stays green. <code>TestAppendConcurrentCurrentRev</code> exercises only <code>Append</code>, and only the PostgreSQL probe in the PR body covers the shared-database case. If this hunk regresses, a server&#39;s <code>CurrentRevision</code> stays behind other servers&#39; writes until that server writes a row itself. That is <a href="https://github.com/jandubois/kine/issues/890" class="gh-ref">#890</a>&#39;s symptom on a shared database.</p>
+    <p>The test below runs two SQLite backends on one file. kine doesn&#39;t support that in production, but every SQL backend shares the poll loop, and the test runs in the unit job on every PR in 0.02 s. <code>Watch</code> starts the poll loop at the database head (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql.go#L506"><code>sql.go:506</code></a>) while backend <code>a</code>&#39;s <code>currentRev</code> still holds its own last write. A test under <code>pkg/testserver</code> would avoid the unsupported setup, but it would run only in CI&#39;s postgres job.</p>
+      <div class="code-file-header"><a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql.go#L501-L511">pkg/logstructured/sqllog/sql.go</a></div>
+      <pre data-start="501" data-line="506"><code class="language-go">func (s *SQLLog) Watch(ctx context.Context) &lt;-chan server.EventBatch {
+	return s.broadcaster.Watch(ctx, s.startWatch)
+}
+
+func (s *SQLLog) startWatch() (chan server.EventBatch, error) {
+	pollStart, err := s.d.CurrentRevision(s.ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	if s.pollInterval &lt;= 0 {</code></pre>
+      <details class="fold">
+        <summary>Reproducer</summary>
+      <pre><code class="language-go">// Save as pkg/drivers/sqlite/poll_current_rev_test.go; run with
+// go test -tags=test ./pkg/drivers/sqlite -run TestPollAdvancesCurrentRev -count=1
+package sqlite_test
+
+import (
+	&quot;path/filepath&quot;
+	&quot;sync&quot;
+	&quot;testing&quot;
+	&quot;time&quot;
+
+	&quot;github.com/k3s-io/kine/pkg/drivers&quot;
+	&quot;github.com/k3s-io/kine/pkg/drivers/sqlite&quot;
+	&quot;github.com/k3s-io/kine/pkg/server&quot;
+)
+
+// TestPollAdvancesCurrentRev checks that the poll loop raises currentRev to
+// the rows another kine instance writes, even when this instance&#39;s own last
+// write left currentRev below the revision the poll loop started from.
+func TestPollAdvancesCurrentRev(t *testing.T) {
+	ctx := t.Context()
+	cfg := &amp;drivers.Config{
+		DataSourceName:   filepath.Join(t.TempDir(), &quot;state.db&quot;) + &quot;?&quot; + sqlite.DefaultParams,
+		PollInterval:     10 * time.Millisecond,
+		PollBatchSize:    500,
+		CompactBatchSize: 1000,
+	}
+	var wg sync.WaitGroup
+	t.Cleanup(wg.Wait)
+	backend := func() server.Backend {
+		_, b, err := sqlite.New(ctx, &amp;wg, cfg)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := b.Start(ctx); err != nil {
+			t.Fatal(err)
+		}
+		return b
+	}
+	a, b := backend(), backend()
+	create := func(be server.Backend, key string) int64 {
+		rev, err := be.Create(ctx, key, []byte(&quot;x&quot;), 0)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return rev
+	}
+
+	create(a, &quot;/a&quot;)
+	create(b, &quot;/b1&quot;) // A&#39;s poll loop starts after this row
+	wr := a.Watch(ctx, 0)
+	want := create(b, &quot;/b2&quot;)
+	for {
+		select {
+		case batch := &lt;-wr.Eventc:
+			for _, e := range batch.Events {
+				if e.KV.ModRevision == want {
+					if rev, _ := a.CurrentRevision(ctx); rev != want {
+						t.Fatalf(&quot;CurrentRevision is %d after the watch saw revision %d&quot;, rev, want)
+					}
+					return
+				}
+			}
+		case &lt;-time.After(5 * time.Second):
+			t.Fatalf(&quot;watch never saw revision %d&quot;, want)
+		}
+	}
+}</code></pre>
+      <pre><code class="language-text">$ go test -tags=test ./pkg/drivers/sqlite -run TestPollAdvancesCurrentRev -count=1
+ok  	github.com/k3s-io/kine/pkg/drivers/sqlite	0.337s
+$ perl -0pi -e &#39;s/s\.advanceCurrentRev\(rev\)(\n\t+pollRevision = rev)/s.currentRev.CompareAndSwap(pollRevision, rev)$1/&#39; pkg/logstructured/sqllog/sql.go
+$ go test -tags=test ./pkg/drivers/sqlite -run TestPollAdvancesCurrentRev -count=1
+time=&quot;2026-12-15T23:41:19-07:00&quot; level=info msg=&quot;Configuring sqlite3 database connection pooling: maxIdle=20, maxOpen=0, maxLifetime=0s, maxIdleTime=0s&quot;
+time=&quot;2026-12-15T23:41:19-07:00&quot; level=info msg=&quot;Kine built with sqlite from github.com/mattn/go-sqlite3 version 3.55.0&quot;
+time=&quot;2026-12-15T23:41:19-07:00&quot; level=info msg=&quot;Configuring database table schema and indexes, this may take a moment...&quot;
+time=&quot;2026-12-15T23:41:19-07:00&quot; level=info msg=&quot;Database tables and indexes are up to date&quot;
+time=&quot;2026-12-15T23:41:19-07:00&quot; level=info msg=&quot;Running startup VACUUM to reclaim disk space, this may take a moment...&quot;
+time=&quot;2026-12-15T23:41:19-07:00&quot; level=info msg=&quot;Startup VACUUM completed successfully&quot;
+time=&quot;2026-12-15T23:41:19-07:00&quot; level=info msg=&quot;Configuring sqlite3 database connection pooling: maxIdle=20, maxOpen=0, maxLifetime=0s, maxIdleTime=0s&quot;
+time=&quot;2026-12-15T23:41:19-07:00&quot; level=info msg=&quot;Kine built with sqlite from github.com/mattn/go-sqlite3 version 3.55.0&quot;
+time=&quot;2026-12-15T23:41:19-07:00&quot; level=info msg=&quot;Configuring database table schema and indexes, this may take a moment...&quot;
+time=&quot;2026-12-15T23:41:19-07:00&quot; level=info msg=&quot;Database tables and indexes are up to date&quot;
+time=&quot;2026-12-15T23:41:19-07:00&quot; level=info msg=&quot;Running startup VACUUM to reclaim disk space, this may take a moment...&quot;
+time=&quot;2026-12-15T23:41:19-07:00&quot; level=info msg=&quot;Startup VACUUM completed successfully&quot;
+time=&quot;2026-12-15T23:41:19-07:00&quot; level=info msg=&quot;Closing database connections...&quot;
+time=&quot;2026-12-15T23:41:19-07:00&quot; level=info msg=&quot;TTL events work queue has shut down&quot;
+time=&quot;2026-12-15T23:41:19-07:00&quot; level=info msg=&quot;Closing database connections...&quot;
+time=&quot;2026-12-15T23:41:19-07:00&quot; level=info msg=&quot;TTL events work queue has shut down&quot;
+--- FAIL: TestPollAdvancesCurrentRev (0.02s)
+    poll_current_rev_test.go:58: CurrentRevision is 3 after the watch saw revision 5
+FAIL
+FAIL	github.com/k3s-io/kine/pkg/drivers/sqlite	0.243s
+FAIL</code></pre>
+      </details>
+    <p>Fix: add the test as <code>pkg/drivers/sqlite/poll_current_rev_test.go</code>.</p>
+      <details class="fold">
+        <summary>Patch</summary>
+      <pre><code class="language-diff">diff --git a/pkg/drivers/sqlite/poll_current_rev_test.go b/pkg/drivers/sqlite/poll_current_rev_test.go
+new file mode 100644
+index 0000000..ba3d6e0
+--- /dev/null
++++ b/pkg/drivers/sqlite/poll_current_rev_test.go
+@@ -0,0 +1,65 @@
++package sqlite_test
++
++import (
++	&quot;path/filepath&quot;
++	&quot;sync&quot;
++	&quot;testing&quot;
++	&quot;time&quot;
++
++	&quot;github.com/k3s-io/kine/pkg/drivers&quot;
++	&quot;github.com/k3s-io/kine/pkg/drivers/sqlite&quot;
++	&quot;github.com/k3s-io/kine/pkg/server&quot;
++)
++
++// TestPollAdvancesCurrentRev checks that the poll loop raises currentRev to
++// the rows another kine instance writes, even when this instance&#39;s own last
++// write left currentRev below the revision the poll loop started from.
++func TestPollAdvancesCurrentRev(t *testing.T) {
++	ctx := t.Context()
++	cfg := &amp;drivers.Config{
++		DataSourceName:   filepath.Join(t.TempDir(), &quot;state.db&quot;) + &quot;?&quot; + sqlite.DefaultParams,
++		PollInterval:     10 * time.Millisecond,
++		PollBatchSize:    500,
++		CompactBatchSize: 1000,
++	}
++	var wg sync.WaitGroup
++	t.Cleanup(wg.Wait)
++	backend := func() server.Backend {
++		_, b, err := sqlite.New(ctx, &amp;wg, cfg)
++		if err != nil {
++			t.Fatal(err)
++		}
++		if err := b.Start(ctx); err != nil {
++			t.Fatal(err)
++		}
++		return b
++	}
++	a, b := backend(), backend()
++	create := func(be server.Backend, key string) int64 {
++		rev, err := be.Create(ctx, key, []byte(&quot;x&quot;), 0)
++		if err != nil {
++			t.Fatal(err)
++		}
++		return rev
++	}
++
++	create(a, &quot;/a&quot;)
++	create(b, &quot;/b1&quot;) // A&#39;s poll loop starts after this row
++	wr := a.Watch(ctx, 0)
++	want := create(b, &quot;/b2&quot;)
++	for {
++		select {
++		case batch := &lt;-wr.Eventc:
++			for _, e := range batch.Events {
++				if e.KV.ModRevision == want {
++					if rev, _ := a.CurrentRevision(ctx); rev != want {
++						t.Fatalf(&quot;CurrentRevision is %d after the watch saw revision %d&quot;, rev, want)
++					}
++					return
++				}
++			}
++		case &lt;-time.After(5 * time.Second):
++			t.Fatalf(&quot;watch never saw revision %d&quot;, want)
++		}
++	}
++}</code></pre>
+      </details>
+    </div>
+    <div class="card card-important" data-file="pkg/logstructured/sqllog/sql.go">
+      <div class="finding-title" id="I3">
+        <span class="finding-num">I3.</span> The never-lower clause of <code>advanceCurrentRev</code> is untested <span class="pill pill-claude">Claude Opus 5.5</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span><a href="#I3" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql.go#L764-L778">pkg/logstructured/sqllog/sql.go</a></div>
+      <pre data-start="764" data-line="769-773"><code class="language-go">}
+
+// advanceCurrentRev raises currentRev to rev, unless another insert or the
+// poll loop has already moved it past rev.
+func (s *SQLLog) advanceCurrentRev(rev int64) {
+	for {
+		current := s.currentRev.Load()
+		if current &gt;= rev || s.currentRev.CompareAndSwap(current, rev) {
+			return
+		}
+	}
+}
+
+type row struct {
+	currentRev     sql.NullInt64</code></pre>
+    <p>With <code>current &gt;= rev ||</code> deleted, <code>go test -tags=test ./pkg/logstructured/...</code> stays green, because <code>TestAppendConcurrentCurrentRev</code> releases its inserts only in ascending order (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql_test.go#L44"><code>sql_test.go:44</code></a>). Without the clause, an <code>Append</code> that finishes late with the lower revision rolls <code>currentRev</code> back. Commit 0ec37c6 fixed that rollback, which had caused bogus &quot;required revision is a future revision&quot; errors.</p>
+      <div class="code-file-header"><a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql_test.go#L39-L49">pkg/logstructured/sqllog/sql_test.go</a></div>
+      <pre data-start="39" data-line="44"><code class="language-go">	go appendEvent()
+	&lt;-d.entered
+	go appendEvent()
+	&lt;-d.entered
+
+	for _, rev := range []int64{2, 3} {
+		d.release &lt;- rev
+		if err := &lt;-done; err != nil {
+			t.Fatal(err)
+		}
+	}</code></pre>
+      <details class="fold">
+        <summary>Reproducer</summary>
+      <pre><code class="language-go">// In pkg/logstructured/sqllog/sql_test.go, replace TestAppendConcurrentCurrentRev; run:
+// go test -tags=test ./pkg/logstructured/sqllog -run TestAppendConcurrentCurrentRev -count=1
+// TestAppendConcurrentCurrentRev checks that currentRev ends at the higher
+// revision whichever of two concurrent Appends finishes first.
+func TestAppendConcurrentCurrentRev(t *testing.T) {
+	for _, order := range [][]int64{{2, 3}, {3, 2}} {
+		d := &amp;heldInsertDialect{entered: make(chan struct{}), release: make(chan int64)}
+		s := &amp;SQLLog{d: d}
+		s.currentRev.Store(1)
+
+		done := make(chan error)
+		appendEvent := func() {
+			_, err := s.Append(t.Context(), &amp;server.Event{})
+			done &lt;- err
+		}
+		go appendEvent()
+		&lt;-d.entered
+		go appendEvent()
+		&lt;-d.entered
+
+		for _, rev := range order {
+			d.release &lt;- rev
+			if err := &lt;-done; err != nil {
+				t.Fatal(err)
+			}
+		}
+		if rev := s.currentRev.Load(); rev != 3 {
+			t.Errorf(&quot;finish order %v: currentRev is %d, want 3&quot;, order, rev)
+		}
+	}
+}</code></pre>
+      <pre><code class="language-text">$ go test -tags=test ./pkg/logstructured/sqllog -run TestAppendConcurrentCurrentRev -count=1
+ok  	github.com/k3s-io/kine/pkg/logstructured/sqllog	0.301s
+$ perl -pi -e &#39;s/if current &gt;= rev \|\| /if /&#39; pkg/logstructured/sqllog/sql.go
+$ go test -tags=test ./pkg/logstructured/sqllog -run TestAppendConcurrentCurrentRev -count=1
+--- FAIL: TestAppendConcurrentCurrentRev (0.00s)
+    sql_test.go:52: finish order [3 2]: currentRev is 2, want 3
+FAIL
+FAIL	github.com/k3s-io/kine/pkg/logstructured/sqllog	0.207s
+FAIL</code></pre>
+      </details>
+    <p>Fix: run the existing test over both finish orders.</p>
+      <details class="fold">
+        <summary>Patch</summary>
+      <pre><code class="language-diff">diff --git a/pkg/logstructured/sqllog/sql_test.go b/pkg/logstructured/sqllog/sql_test.go
+index bb7a753..a6a126b 100644
+--- a/pkg/logstructured/sqllog/sql_test.go
++++ b/pkg/logstructured/sqllog/sql_test.go
+@@ -25,31 +25,33 @@ func (d *heldInsertDialect) Insert(context.Context, string, bool, bool, int64, i
+ }
+ 
+ // TestAppendConcurrentCurrentRev checks that currentRev ends at the higher
+-// revision when two concurrent Appends finish in revision order.
++// revision whichever of two concurrent Appends finishes first.
+ func TestAppendConcurrentCurrentRev(t *testing.T) {
+-	d := &amp;heldInsertDialect{entered: make(chan struct{}), release: make(chan int64)}
+-	s := &amp;SQLLog{d: d}
+-	s.currentRev.Store(1)
++	for _, order := range [][]int64{{2, 3}, {3, 2}} {
++		d := &amp;heldInsertDialect{entered: make(chan struct{}), release: make(chan int64)}
++		s := &amp;SQLLog{d: d}
++		s.currentRev.Store(1)
+ 
+-	done := make(chan error)
+-	appendEvent := func() {
+-		_, err := s.Append(t.Context(), &amp;server.Event{})
+-		done &lt;- err
+-	}
+-	go appendEvent()
+-	&lt;-d.entered
+-	go appendEvent()
+-	&lt;-d.entered
++		done := make(chan error)
++		appendEvent := func() {
++			_, err := s.Append(t.Context(), &amp;server.Event{})
++			done &lt;- err
++		}
++		go appendEvent()
++		&lt;-d.entered
++		go appendEvent()
++		&lt;-d.entered
+ 
+-	for _, rev := range []int64{2, 3} {
+-		d.release &lt;- rev
+-		if err := &lt;-done; err != nil {
+-			t.Fatal(err)
++		for _, rev := range order {
++			d.release &lt;- rev
++			if err := &lt;-done; err != nil {
++				t.Fatal(err)
++			}
++		}
++		if rev := s.currentRev.Load(); rev != 3 {
++			t.Errorf(&quot;finish order %v: currentRev is %d, want 3&quot;, order, rev)
+ 		}
+ 	}
+-	if rev := s.currentRev.Load(); rev != 3 {
+-		t.Errorf(&quot;currentRev is %d, want 3&quot;, rev)
+-	}
+ }
+ 
+ func BenchmarkRowsToEvents(b *testing.B) {</code></pre>
+      </details>
+    </div>
+    <hr>
+    <h2 id="suggestions" class="section-suggestion">Suggestions <a href="#suggestions" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-suggestion" data-file="pkg/logstructured/sqllog/sql.go">
+      <div class="finding-title" id="S1">
+        <span class="finding-num">S1.</span> The helper&#39;s doc comment lists what moves <code>currentRev</code> instead of stating the helper&#39;s rule, and the comment above the call repeats the helper&#39;s job <span class="pill pill-claude">Claude Opus 5.5</span><a href="#S1" class="pilcrow">&#182;</a>
+      </div>
+      <div class="code-file-header"><a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql.go#L761-L772">pkg/logstructured/sqllog/sql.go</a></div>
+      <pre data-start="761" data-line="766-767"><code class="language-go">	s.advanceCurrentRev(rev)
+
+	return rev, nil
+}
+
+// advanceCurrentRev raises currentRev to rev, unless another insert or the
+// poll loop has already moved it past rev.
+func (s *SQLLog) advanceCurrentRev(rev int64) {
+	for {
+		current := s.currentRev.Load()
+		if current &gt;= rev || s.currentRev.CompareAndSwap(current, rev) {
+			return</code></pre>
+    <p><code>CurrentRevision()</code> also moves <code>currentRev</code>, through its lazy load at line 332, so the list is incomplete. Callers rely on one property, that the helper never lowers <code>currentRev</code>. The comment above the call at lines 759-760 predates the PR. It describes only the window that 0ec37c6 handled, after <code>Insert</code> returns, but the helper also covers <a href="https://github.com/jandubois/kine/issues/890" class="gh-ref">#890</a>, where the other insert finishes while this one is still inside <code>Insert</code>.</p>
+      <div class="code-file-header"><a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql.go#L327-L337">pkg/logstructured/sqllog/sql.go</a></div>
+      <pre data-start="327" data-line="332"><code class="language-go">	}
+	lastRev, err := s.d.CurrentRevision(ctx)
+	if err != nil {
+		return lastRev, err
+	}
+	if s.currentRev.CompareAndSwap(currRev, lastRev) {
+		return lastRev, nil
+	}
+	return s.currentRev.Load(), nil
+}
+</code></pre>
+      <div class="code-file-header"><a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql.go#L754-L765">pkg/logstructured/sqllog/sql.go</a></div>
+      <pre data-start="754" data-line="759-760"><code class="language-go">	}
+
+	// notify the polling loop of the new revision.
+	s.notifyRevision(rev)
+
+	// currentRev may have moved ahead due to other inserts between when Insert returned
+	// and now; ensure that we don&#39;t roll it back if it has changed elsewhere.
+	s.advanceCurrentRev(rev)
+
+	return rev, nil
+}
+</code></pre>
+    <p>Fix:</p>
+      <pre><code class="language-diff">-	// currentRev may have moved ahead due to other inserts between when Insert returned
+-	// and now; ensure that we don&#39;t roll it back if it has changed elsewhere.
+ 	s.advanceCurrentRev(rev)
+-// advanceCurrentRev raises currentRev to rev, unless another insert or the
+-// poll loop has already moved it past rev.
++// advanceCurrentRev raises currentRev to rev but never lowers it.</code></pre>
+    </div>
+    <hr>
+    <h2 id="design-observations" class="section-design">Design Observations <a href="#design-observations" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-design">
+    <h3 id="concerns">Concerns <a href="#concerns" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li><strong>(future)</strong> <code>startWatch</code> starts the poll cursor at the database head (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql.go#L506"><code>pkg/logstructured/sqllog/sql.go:506</code></a>, <code>:532</code>) but leaves <code>currentRev</code> at whatever it cached before, and an empty batch skips the advance (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql.go#L603-L605"><code>sql.go:603-605</code></a>). So <code>CurrentRevision</code> stays below the cursor until another row arrives. Master behaves the same. Calling <code>s.advanceCurrentRev(pollStart)</code> in <code>startWatch</code> would fix that. <span class="pill pill-codex">Codex GPT 6.3 Astra</span></li>
+      <li><strong>(future)</strong> <code>Put</code> ignores the result of its conditional update (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/server/put.go#L35"><code>pkg/server/put.go:35</code></a>). So if another client writes the key between <code>Put</code>&#39;s <code>Get</code> and <code>Update</code>, <code>Put</code> still reports success without storing its value. Master has the same race. I1&#39;s fix only shrinks the window back to master&#39;s. <span class="pill pill-codex">Codex GPT 6.3 Astra</span></li>
+    </ul>
+    <h3 id="strengths">Strengths <a href="#strengths" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li>One monotonic helper serves both writers, so neither site depends on guessing what <code>currentRev</code> held before. <code>atomic.Int64</code> doesn&#39;t have a <code>Max</code> method, so the compare-and-swap loop is needed. <span class="pill pill-claude">Claude Opus 5.5</span> <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.1 Pro</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span></li>
+      <li>The poll cursor stays independent of the cache (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql.go#L680"><code>sql.go:680</code></a>), so <code>poll()</code> still delivers events in order even when <code>Append</code> has moved <code>currentRev</code> past rows the loop hasn&#39;t read. <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-claude">Claude Opus 5.5</span></li>
+      <li><code>TestAppendConcurrentCurrentRev</code> reproduces <a href="https://github.com/jandubois/kine/issues/890" class="gh-ref">#890</a>&#39;s race deterministically, with channels and no sleeps. <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <span class="pill pill-gemini">Gemini 3.1 Pro</span> <span class="pill pill-gemini">Gemini 3.5 Flash</span></li>
+    </ul>
+    </div>
+    <hr>
+    <h2 id="testing-assessment">Testing Assessment <a href="#testing-assessment" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p>All three Important findings need tests, and each patch adds one.</p>
+    <ul>
+      <li><strong>I1</strong> (required, silent wrong result): <code>TestCreateConflictReturnsReadRevision</code> in <code>pkg/logstructured/logstructured_test.go</code>. It fails on the reviewed code in both subtests (revision 12, want 13). With only the first branch fixed, the <code>failed recreate</code> subtest still fails. With the full fix, both pass.</li>
+      <li><strong>I2</strong> (required, multi-writer lag): <code>TestPollAdvancesCurrentRev</code>. It passed 20 of 20 runs under <code>-race</code> at the head, and it fails at the merge-base and with line 679 reverted.</li>
+      <li><strong>I3</strong> (required, timing-dependent rollback): the two-order <code>TestAppendConcurrentCurrentRev</code>. It passed 200 of 200 runs under <code>-race</code> at the head. It fails on order [3 2] with <code>current &gt;= rev ||</code> deleted, and on order [2 3] at the merge-base.</li>
+    </ul>
+    <p>I ran these in a worktree of the reviewed commit. <code>go test -cover -tags=test ./...</code> passed at the reviewed head (11 packages <code>ok</code>). The three patches apply in sequence without conflict, and with all three applied the suite passed again, as did five <code>-race</code> runs of <code>pkg/logstructured/...</code> and <code>pkg/drivers/sqlite/...</code> and a <code>CGO_ENABLED=0</code> run of those packages. A conflict probe with an <code>Insert</code> that returns 0 left <code>currentRev</code> at 0 on master and at 7 at the head. I1&#39;s reproducer failed 3 of 3 runs at the head and passed 3 of 3 with master&#39;s <code>sql.go</code>, and it passes with I1&#39;s patch, including under <code>-race</code>. CI on <a href="https://github.com/jandubois/kine/commit/d651eba"><code>d651eba</code></a> passed all 34 checks.</p>
+    </div>
+    <hr>
+    <h2 id="documentation-assessment">Documentation Assessment <a href="#documentation-assessment" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p>Once I1&#39;s fix is in, the commit body needs a sentence on why <code>Create</code> changed. A lost insert no longer resets the cached revision, so the conflict path now takes its revision from its own database read.</p>
+    <p>The PR body&#39;s PostgreSQL probe and its round counts are there only because the <code>poll()</code> hunk lacks an in-tree test. Once you add I2&#39;s test, that <code>&lt;details&gt;</code> block and its paragraph can shrink to one sentence naming the test. That also keeps the PR body within CONTRIBUTING.md&#39;s rule against large AI-generated PRs (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/CONTRIBUTING.md#L21-L22"><code>CONTRIBUTING.md:21-22</code></a>). <span class="pill pill-claude">Claude Opus 5.5</span></p>
+    <p>S1 covers the inline comments. <code>docs/flow.md</code> doesn&#39;t describe <code>currentRev</code>, so the user-facing docs don&#39;t need changes.</p>
+    </div>
+    <hr>
+    <h2 id="acknowledged-limitations">Acknowledged Limitations <a href="#acknowledged-limitations" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <ul>
+      <li><em></em>Issue comment (brandond, k3s-io/kine#890): <code>advanceCurrentRev</code> should return the greater revision.<em></em> Jan declined, and the code agrees. <code>Tx.Insert</code> returns <code>(0, nil)</code> on a lost conditional insert (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/drivers/generic/tx.go#L141-L143"><code>pkg/drivers/generic/tx.go:141-143</code></a>), and <code>Update</code> treats <code>rev == 0</code> as that conflict (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/logstructured.go#L209"><code>pkg/logstructured/logstructured.go:209</code></a>), so returning the cached maximum would report a conflicting write as a success. <code>pollRevision</code> must stay on the batch&#39;s last row (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql.go#L680"><code>sql.go:680</code></a>), or <code>poll()</code> skips rows that it hasn&#39;t broadcast. Do not re-suggest returning the greater revision from <code>advanceCurrentRev</code>.</li>
+      <li><strong>PR body: the issue&#39;s end-to-end reproducer is left out</strong> because it needs thousands of rounds to fail. The deterministic unit tests, with I2&#39;s and I3&#39;s tests added, cover each hunk.</li>
+    </ul>
+    </div>
+    <hr>
+    <h2 id="agent-performance-retro">Agent Performance Retro <a href="#agent-performance-retro" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <h3 id="claude-opus-5-5"><span class="pill pill-claude">Claude Opus 5.5</span> <a href="#claude-opus-5-5" class="pilcrow">&#182;</a></h3>
+    <p>Claude wrote the round&#39;s best tests. I reproduced its two test-gap findings exactly, including the mutations and the merge-base runs. It ran the probe that exposes I1, a lost insert leaving <code>currentRev</code> at 0 on master and at 7 at the head. But it filed the change as a strength without asking who read the zeroed value. That is the one rejected judgment counted against it below. It was the only reviewer to raise S1 and the PR-body point, and it followed the no-services rule.</p>
+    <h3 id="codex-gpt-6-3-astra"><span class="pill pill-codex">Codex GPT 6.3 Astra</span> <a href="#codex-gpt-6-3-astra" class="pilcrow">&#182;</a></h3>
+    <p>Codex alone found I1. It traced the 0 sentinel from <code>Tx.Insert</code> through <code>adjustRevision</code>, <code>Put</code> and both Txn handlers, and it backed each claim with a probe and a merge-base control. Its <code>Put</code> probe reproduced unchanged. It rated I1 Critical. The report lowers it to Important because kube-apiserver and kine&#39;s own client write through a Txn. A failed compare there comes back as a failure, so the caller retries or gets an error instead of losing the write. It also raised the poll-start gap and the unchecked <code>Put</code> update as future concerns, both of which match the code.</p>
+    <h3 id="gemini-3-1-pro"><span class="pill pill-gemini">Gemini 3.1 Pro</span> <a href="#gemini-3-1-pro" class="pilcrow">&#182;</a></h3>
+    <p>Gemini Pro returned a clean review with no findings, and its coverage table marks <code>sql.go</code> as having no issues, which misses I1 through I3. It describes the old <code>CompareAndSwap</code> as unconditional, which is wrong. It also paraphrases Jan&#39;s reply on <a href="https://github.com/jandubois/kine/issues/890" class="gh-ref">#890</a> as being about a wrong <code>ModRevision</code>, while the reply was about a conflicting write reported as a success.</p>
+    <h3 id="gemini-3-5-flash"><span class="pill pill-gemini">Gemini 3.5 Flash</span> <a href="#gemini-3-5-flash" class="pilcrow">&#182;</a></h3>
+    <p>Flash raised one suggestion, a direct test of <code>advanceCurrentRev</code> and of the <code>poll()</code> site. The report merges it into I2 and I3 and raises it to Important. Every run it reported, including the lint and 100 <code>-race</code> runs, appears in its command log. It missed I1. Both Gemini models agree on a clean verdict, which counts as one opinion, not two.</p>
+    <h3 id="summary">Summary <a href="#summary" class="pilcrow">&#182;</a></h3>
+    <table class="retro-table">
+      <thead><tr><th></th><th><span class="pill pill-claude">Claude Opus 5.5</span></th><th><span class="pill pill-codex">Codex GPT 6.3 Astra</span></th><th><span class="pill pill-gemini">Gemini 3.1 Pro</span></th><th><span class="pill pill-gemini">Gemini 3.5 Flash</span></th></tr></thead>
+      <tbody>
+        <tr><td>Duration</td><td>11m 46s</td><td>5m 42s</td><td>5m 04s</td><td>6m 44s</td></tr>
+        <tr><td>Findings</td><td>2I 1S</td><td>3I</td><td>none</td><td>2I</td></tr>
+        <tr><td>Tool calls</td><td>54 (Bash 46, Read 8)</td><td>24 (shell 18, stdin 6)</td><td>23 (run<em>shell</em>command 23)</td><td>38 (read<em>file 17, run</em>shell<em>command 11, grep</em>search 7)</td></tr>
+        <tr><td>Design observations</td><td>2</td><td>5</td><td>2</td><td>2</td></tr>
+        <tr><td>False positives</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>Unique insights</td><td>1</td><td>3</td><td>0</td><td>0</td></tr>
+        <tr><td>Files reviewed</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+        <tr><td>Coverage misses</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td><strong>Totals</strong></td><td><strong>2I 1S</strong></td><td><strong>3I</strong></td><td><strong>none</strong></td><td><strong>2I</strong></td></tr>
+        <tr><td>Downgraded</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>Dropped</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p>Reconciliation: Codex P1 conflict-path data loss: critical → important I1. Gemini 3.5 Flash P1 helper and poll coverage: suggestion → important (merged into I2 and I3). Claude P1 &quot;the helper also stops a lost insert from zeroing <code>currentRev</code>&quot; design strength: rejected, since that reset kept <code>Create</code>&#39;s conflict path correct (I1). Claude P1 S2 PR-body probe: suggestion → Documentation Assessment.</p>
+    <p>Codex gave the most value this round. I1 is the only defect in the PR, and nobody else found it. Claude&#39;s tests are the strongest contribution after that.</p>
+    </div>
+    <hr>
+    <h2 id="review-process-notes">Review Process Notes <a href="#review-process-notes" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <h3 id="skill-improvements">Skill improvements <a href="#skill-improvements" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li>When a change narrows how shared state is written, such as making a counter monotonic, removing a reset, or replacing a store with a compare-and-swap, list what the old write did for edge results such as 0, nil or an empty value, and trace every reader of that state on those paths. A side effect of the old code on an edge path can be what keeps a distant caller correct, and a review of the new invariant alone credits its removal as an improvement.</li>
+    </ul>
+    <h3 id="repo-context-updates">Repo context updates <a href="#repo-context-updates" class="pilcrow">&#182;</a></h3>
+    <ul>
+      <li>[repo] sqllog&#39;s in-memory <code>currentRev</code> is a cache. With several kine servers on one database it trails the other servers&#39; writes until the next poll (one second by default), so any path that needs a revision at least as new as a key&#39;s latest row must take it from a database query, not from <code>CurrentRevision()</code>.</li>
+      <li>[repo] A lost conditional insert is a value, not an error. <code>Tx.Insert</code> returns <code>(0, nil)</code>, <code>SQLLog.Append</code> passes the 0 up, and <code>logstructured</code> treats <code>rev == 0</code> as a conflict. For any change to <code>Append</code>, check what it does with a 0 result.</li>
+      <li>[repo] The unit job can test multi-server behavior with two SQLite backends on one database file. Production doesn&#39;t support that setup, but every SQL backend shares the poll loop. The PostgreSQL tests under <code>pkg/testserver</code> run only in CI&#39;s postgres job.</li>
+    </ul>
+    </div>
+  </main>
+  <script>window.Prism = window.Prism || {}; Prism.manual = true;</script>
+  <script>
+/**
+ * Minified by jsDelivr using Terser v5.39.0.
+ * Original file: /npm/prismjs@1.29.0/prism.js
+ *
+ * Do NOT use SRI with dynamically generated files! More information: https://www.jsdelivr.com/using-sri-with-dynamic-files
+ */
+var _self="undefined"!=typeof window?window:"undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?self:{},Prism=function(e){var t=/(?:^|\s)lang(?:uage)?-([\w-]+)(?=\s|$)/i,n=0,a={},r={manual:e.Prism&&e.Prism.manual,disableWorkerMessageHandler:e.Prism&&e.Prism.disableWorkerMessageHandler,util:{encode:function e(t){return t instanceof s?new s(t.type,e(t.content),t.alias):Array.isArray(t)?t.map(e):t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\u00a0/g," ")},type:function(e){return Object.prototype.toString.call(e).slice(8,-1)},objId:function(e){return e.__id||Object.defineProperty(e,"__id",{value:++n}),e.__id},clone:function e(t,n){var a,s;switch(n=n||{},r.util.type(t)){case"Object":if(s=r.util.objId(t),n[s])return n[s];for(var i in a={},n[s]=a,t)t.hasOwnProperty(i)&&(a[i]=e(t[i],n));return a;case"Array":return s=r.util.objId(t),n[s]?n[s]:(a=[],n[s]=a,t.forEach((function(t,r){a[r]=e(t,n)})),a);default:return t}},getLanguage:function(e){for(;e;){var n=t.exec(e.className);if(n)return n[1].toLowerCase();e=e.parentElement}return"none"},setLanguage:function(e,n){e.className=e.className.replace(RegExp(t,"gi"),""),e.classList.add("language-"+n)},currentScript:function(){if("undefined"==typeof document)return null;if("currentScript"in document)return document.currentScript;try{throw new Error}catch(a){var e=(/at [^(\r\n]*\((.*):[^:]+:[^:]+\)$/i.exec(a.stack)||[])[1];if(e){var t=document.getElementsByTagName("script");for(var n in t)if(t[n].src==e)return t[n]}return null}},isActive:function(e,t,n){for(var a="no-"+t;e;){var r=e.classList;if(r.contains(t))return!0;if(r.contains(a))return!1;e=e.parentElement}return!!n}},languages:{plain:a,plaintext:a,text:a,txt:a,extend:function(e,t){var n=r.util.clone(r.languages[e]);for(var a in t)n[a]=t[a];return n},insertBefore:function(e,t,n,a){var s=(a=a||r.languages)[e],i={};for(var o in s)if(s.hasOwnProperty(o)){if(o==t)for(var l in n)n.hasOwnProperty(l)&&(i[l]=n[l]);n.hasOwnProperty(o)||(i[o]=s[o])}var u=a[e];return a[e]=i,r.languages.DFS(r.languages,(function(t,n){n===u&&t!=e&&(this[t]=i)})),i},DFS:function e(t,n,a,s){s=s||{};var i=r.util.objId;for(var o in t)if(t.hasOwnProperty(o)){n.call(t,o,t[o],a||o);var l=t[o],u=r.util.type(l);"Object"!==u||s[i(l)]?"Array"!==u||s[i(l)]||(s[i(l)]=!0,e(l,n,o,s)):(s[i(l)]=!0,e(l,n,null,s))}}},plugins:{},highlightAll:function(e,t){r.highlightAllUnder(document,e,t)},highlightAllUnder:function(e,t,n){var a={callback:n,container:e,selector:'code[class*="language-"], [class*="language-"] code, code[class*="lang-"], [class*="lang-"] code'};r.hooks.run("before-highlightall",a),a.elements=Array.prototype.slice.apply(a.container.querySelectorAll(a.selector)),r.hooks.run("before-all-elements-highlight",a);for(var s,i=0;s=a.elements[i++];)r.highlightElement(s,!0===t,a.callback)},highlightElement:function(t,n,a){var s=r.util.getLanguage(t),i=r.languages[s];r.util.setLanguage(t,s);var o=t.parentElement;o&&"pre"===o.nodeName.toLowerCase()&&r.util.setLanguage(o,s);var l={element:t,language:s,grammar:i,code:t.textContent};function u(e){l.highlightedCode=e,r.hooks.run("before-insert",l),l.element.innerHTML=l.highlightedCode,r.hooks.run("after-highlight",l),r.hooks.run("complete",l),a&&a.call(l.element)}if(r.hooks.run("before-sanity-check",l),(o=l.element.parentElement)&&"pre"===o.nodeName.toLowerCase()&&!o.hasAttribute("tabindex")&&o.setAttribute("tabindex","0"),!l.code)return r.hooks.run("complete",l),void(a&&a.call(l.element));if(r.hooks.run("before-highlight",l),l.grammar)if(n&&e.Worker){var g=new Worker(r.filename);g.onmessage=function(e){u(e.data)},g.postMessage(JSON.stringify({language:l.language,code:l.code,immediateClose:!0}))}else u(r.highlight(l.code,l.grammar,l.language));else u(r.util.encode(l.code))},highlight:function(e,t,n){var a={code:e,grammar:t,language:n};if(r.hooks.run("before-tokenize",a),!a.grammar)throw new Error('The language "'+a.language+'" has no grammar.');return a.tokens=r.tokenize(a.code,a.grammar),r.hooks.run("after-tokenize",a),s.stringify(r.util.encode(a.tokens),a.language)},tokenize:function(e,t){var n=t.rest;if(n){for(var a in n)t[a]=n[a];delete t.rest}var r=new l;return u(r,r.head,e),o(e,r,t,r.head,0),function(e){var t=[],n=e.head.next;for(;n!==e.tail;)t.push(n.value),n=n.next;return t}(r)},hooks:{all:{},add:function(e,t){var n=r.hooks.all;n[e]=n[e]||[],n[e].push(t)},run:function(e,t){var n=r.hooks.all[e];if(n&&n.length)for(var a,s=0;a=n[s++];)a(t)}},Token:s};function s(e,t,n,a){this.type=e,this.content=t,this.alias=n,this.length=0|(a||"").length}function i(e,t,n,a){e.lastIndex=t;var r=e.exec(n);if(r&&a&&r[1]){var s=r[1].length;r.index+=s,r[0]=r[0].slice(s)}return r}function o(e,t,n,a,l,c){for(var d in n)if(n.hasOwnProperty(d)&&n[d]){var p=n[d];p=Array.isArray(p)?p:[p];for(var m=0;m<p.length;++m){if(c&&c.cause==d+","+m)return;var h=p[m],f=h.inside,v=!!h.lookbehind,b=!!h.greedy,y=h.alias;if(b&&!h.pattern.global){var F=h.pattern.toString().match(/[imsuy]*$/)[0];h.pattern=RegExp(h.pattern.source,F+"g")}for(var x=h.pattern||h,k=a.next,w=l;k!==t.tail&&!(c&&w>=c.reach);w+=k.value.length,k=k.next){var A=k.value;if(t.length>e.length)return;if(!(A instanceof s)){var P,$=1;if(b){if(!(P=i(x,w,e,v))||P.index>=e.length)break;var S=P.index,E=P.index+P[0].length,_=w;for(_+=k.value.length;S>=_;)_+=(k=k.next).value.length;if(w=_-=k.value.length,k.value instanceof s)continue;for(var j=k;j!==t.tail&&(_<E||"string"==typeof j.value);j=j.next)$++,_+=j.value.length;$--,A=e.slice(w,_),P.index-=w}else if(!(P=i(x,0,A,v)))continue;S=P.index;var C=P[0],L=A.slice(0,S),z=A.slice(S+C.length),O=w+A.length;c&&O>c.reach&&(c.reach=O);var T=k.prev;if(L&&(T=u(t,T,L),w+=L.length),g(t,T,$),k=u(t,T,new s(d,f?r.tokenize(C,f):C,y,C)),z&&u(t,k,z),$>1){var M={cause:d+","+m,reach:O};o(e,t,n,k.prev,w,M),c&&M.reach>c.reach&&(c.reach=M.reach)}}}}}}function l(){var e={value:null,prev:null,next:null},t={value:null,prev:e,next:null};e.next=t,this.head=e,this.tail=t,this.length=0}function u(e,t,n){var a=t.next,r={value:n,prev:t,next:a};return t.next=r,a.prev=r,e.length++,r}function g(e,t,n){for(var a=t.next,r=0;r<n&&a!==e.tail;r++)a=a.next;t.next=a,a.prev=t,e.length-=r}if(e.Prism=r,s.stringify=function e(t,n){if("string"==typeof t)return t;if(Array.isArray(t)){var a="";return t.forEach((function(t){a+=e(t,n)})),a}var s={type:t.type,content:e(t.content,n),tag:"span",classes:["token",t.type],attributes:{},language:n},i=t.alias;i&&(Array.isArray(i)?Array.prototype.push.apply(s.classes,i):s.classes.push(i)),r.hooks.run("wrap",s);var o="";for(var l in s.attributes)o+=" "+l+'="'+(s.attributes[l]||"").replace(/"/g,"&quot;")+'"';return"<"+s.tag+' class="'+s.classes.join(" ")+'"'+o+">"+s.content+"</"+s.tag+">"},!e.document)return e.addEventListener?(r.disableWorkerMessageHandler||e.addEventListener("message",(function(t){var n=JSON.parse(t.data),a=n.language,s=n.code,i=n.immediateClose;e.postMessage(r.highlight(s,r.languages[a],a)),i&&e.close()}),!1),r):r;var c=r.util.currentScript();function d(){r.manual||r.highlightAll()}if(c&&(r.filename=c.src,c.hasAttribute("data-manual")&&(r.manual=!0)),!r.manual){var p=document.readyState;"loading"===p||"interactive"===p&&c&&c.defer?document.addEventListener("DOMContentLoaded",d):window.requestAnimationFrame?window.requestAnimationFrame(d):window.setTimeout(d,16)}return r}(_self);
+/**
+ * Prism: Lightweight, robust, elegant syntax highlighting
+ *
+ * @license MIT <https://opensource.org/licenses/MIT>
+ * @author Lea Verou <https://lea.verou.me>
+ * @namespace
+ * @public
+ */"undefined"!=typeof module&&module.exports&&(module.exports=Prism),"undefined"!=typeof global&&(global.Prism=Prism),Prism.languages.markup={comment:{pattern:/<!--(?:(?!<!--)[\s\S])*?-->/,greedy:!0},prolog:{pattern:/<\?[\s\S]+?\?>/,greedy:!0},doctype:{pattern:/<!DOCTYPE(?:[^>"'[\]]|"[^"]*"|'[^']*')+(?:\[(?:[^<"'\]]|"[^"]*"|'[^']*'|<(?!!--)|<!--(?:[^-]|-(?!->))*-->)*\]\s*)?>/i,greedy:!0,inside:{"internal-subset":{pattern:/(^[^\[]*\[)[\s\S]+(?=\]>$)/,lookbehind:!0,greedy:!0,inside:null},string:{pattern:/"[^"]*"|'[^']*'/,greedy:!0},punctuation:/^<!|>$|[[\]]/,"doctype-tag":/^DOCTYPE/i,name:/[^\s<>'"]+/}},cdata:{pattern:/<!\[CDATA\[[\s\S]*?\]\]>/i,greedy:!0},tag:{pattern:/<\/?(?!\d)[^\s>\/=$<%]+(?:\s(?:\s*[^\s>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+(?=[\s>]))|(?=[\s/>])))+)?\s*\/?>/,greedy:!0,inside:{tag:{pattern:/^<\/?[^\s>\/]+/,inside:{punctuation:/^<\/?/,namespace:/^[^\s>\/:]+:/}},"special-attr":[],"attr-value":{pattern:/=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+)/,inside:{punctuation:[{pattern:/^=/,alias:"attr-equals"},{pattern:/^(\s*)["']|["']$/,lookbehind:!0}]}},punctuation:/\/?>/,"attr-name":{pattern:/[^\s>\/]+/,inside:{namespace:/^[^\s>\/:]+:/}}}},entity:[{pattern:/&[\da-z]{1,8};/i,alias:"named-entity"},/&#x?[\da-f]{1,8};/i]},Prism.languages.markup.tag.inside["attr-value"].inside.entity=Prism.languages.markup.entity,Prism.languages.markup.doctype.inside["internal-subset"].inside=Prism.languages.markup,Prism.hooks.add("wrap",(function(e){"entity"===e.type&&(e.attributes.title=e.content.replace(/&amp;/,"&"))})),Object.defineProperty(Prism.languages.markup.tag,"addInlined",{value:function(e,t){var n={};n["language-"+t]={pattern:/(^<!\[CDATA\[)[\s\S]+?(?=\]\]>$)/i,lookbehind:!0,inside:Prism.languages[t]},n.cdata=/^<!\[CDATA\[|\]\]>$/i;var a={"included-cdata":{pattern:/<!\[CDATA\[[\s\S]*?\]\]>/i,inside:n}};a["language-"+t]={pattern:/[\s\S]+/,inside:Prism.languages[t]};var r={};r[e]={pattern:RegExp(/(<__[^>]*>)(?:<!\[CDATA\[(?:[^\]]|\](?!\]>))*\]\]>|(?!<!\[CDATA\[)[\s\S])*?(?=<\/__>)/.source.replace(/__/g,(function(){return e})),"i"),lookbehind:!0,greedy:!0,inside:a},Prism.languages.insertBefore("markup","cdata",r)}}),Object.defineProperty(Prism.languages.markup.tag,"addAttribute",{value:function(e,t){Prism.languages.markup.tag.inside["special-attr"].push({pattern:RegExp(/(^|["'\s])/.source+"(?:"+e+")"+/\s*=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+(?=[\s>]))/.source,"i"),lookbehind:!0,inside:{"attr-name":/^[^\s=]+/,"attr-value":{pattern:/=[\s\S]+/,inside:{value:{pattern:/(^=\s*(["']|(?!["'])))\S[\s\S]*(?=\2$)/,lookbehind:!0,alias:[t,"language-"+t],inside:Prism.languages[t]},punctuation:[{pattern:/^=/,alias:"attr-equals"},/"|'/]}}}})}}),Prism.languages.html=Prism.languages.markup,Prism.languages.mathml=Prism.languages.markup,Prism.languages.svg=Prism.languages.markup,Prism.languages.xml=Prism.languages.extend("markup",{}),Prism.languages.ssml=Prism.languages.xml,Prism.languages.atom=Prism.languages.xml,Prism.languages.rss=Prism.languages.xml,function(e){var t=/(?:"(?:\\(?:\r\n|[\s\S])|[^"\\\r\n])*"|'(?:\\(?:\r\n|[\s\S])|[^'\\\r\n])*')/;e.languages.css={comment:/\/\*[\s\S]*?\*\//,atrule:{pattern:RegExp("@[\\w-](?:"+/[^;{\s"']|\s+(?!\s)/.source+"|"+t.source+")*?"+/(?:;|(?=\s*\{))/.source),inside:{rule:/^@[\w-]+/,"selector-function-argument":{pattern:/(\bselector\s*\(\s*(?![\s)]))(?:[^()\s]|\s+(?![\s)])|\((?:[^()]|\([^()]*\))*\))+(?=\s*\))/,lookbehind:!0,alias:"selector"},keyword:{pattern:/(^|[^\w-])(?:and|not|only|or)(?![\w-])/,lookbehind:!0}}},url:{pattern:RegExp("\\burl\\((?:"+t.source+"|"+/(?:[^\\\r\n()"']|\\[\s\S])*/.source+")\\)","i"),greedy:!0,inside:{function:/^url/i,punctuation:/^\(|\)$/,string:{pattern:RegExp("^"+t.source+"$"),alias:"url"}}},selector:{pattern:RegExp("(^|[{}\\s])[^{}\\s](?:[^{};\"'\\s]|\\s+(?![\\s{])|"+t.source+")*(?=\\s*\\{)"),lookbehind:!0},string:{pattern:t,greedy:!0},property:{pattern:/(^|[^-\w\xA0-\uFFFF])(?!\s)[-_a-z\xA0-\uFFFF](?:(?!\s)[-\w\xA0-\uFFFF])*(?=\s*:)/i,lookbehind:!0},important:/!important\b/i,function:{pattern:/(^|[^-a-z0-9])[-a-z0-9]+(?=\()/i,lookbehind:!0},punctuation:/[(){};:,]/},e.languages.css.atrule.inside.rest=e.languages.css;var n=e.languages.markup;n&&(n.tag.addInlined("style","css"),n.tag.addAttribute("style","css"))}(Prism),Prism.languages.clike={comment:[{pattern:/(^|[^\\])\/\*[\s\S]*?(?:\*\/|$)/,lookbehind:!0,greedy:!0},{pattern:/(^|[^\\:])\/\/.*/,lookbehind:!0,greedy:!0}],string:{pattern:/(["'])(?:\\(?:\r\n|[\s\S])|(?!\1)[^\\\r\n])*\1/,greedy:!0},"class-name":{pattern:/(\b(?:class|extends|implements|instanceof|interface|new|trait)\s+|\bcatch\s+\()[\w.\\]+/i,lookbehind:!0,inside:{punctuation:/[.\\]/}},keyword:/\b(?:break|catch|continue|do|else|finally|for|function|if|in|instanceof|new|null|return|throw|try|while)\b/,boolean:/\b(?:false|true)\b/,function:/\b\w+(?=\()/,number:/\b0x[\da-f]+\b|(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:e[+-]?\d+)?/i,operator:/[<>]=?|[!=]=?=?|--?|\+\+?|&&?|\|\|?|[?*/~^%]/,punctuation:/[{}[\];(),.:]/},Prism.languages.javascript=Prism.languages.extend("clike",{"class-name":[Prism.languages.clike["class-name"],{pattern:/(^|[^$\w\xA0-\uFFFF])(?!\s)[_$A-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\.(?:constructor|prototype))/,lookbehind:!0}],keyword:[{pattern:/((?:^|\})\s*)catch\b/,lookbehind:!0},{pattern:/(^|[^.]|\.\.\.\s*)\b(?:as|assert(?=\s*\{)|async(?=\s*(?:function\b|\(|[$\w\xA0-\uFFFF]|$))|await|break|case|class|const|continue|debugger|default|delete|do|else|enum|export|extends|finally(?=\s*(?:\{|$))|for|from(?=\s*(?:['"]|$))|function|(?:get|set)(?=\s*(?:[#\[$\w\xA0-\uFFFF]|$))|if|implements|import|in|instanceof|interface|let|new|null|of|package|private|protected|public|return|static|super|switch|this|throw|try|typeof|undefined|var|void|while|with|yield)\b/,lookbehind:!0}],function:/#?(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*(?:\.\s*(?:apply|bind|call)\s*)?\()/,number:{pattern:RegExp(/(^|[^\w$])/.source+"(?:"+/NaN|Infinity/.source+"|"+/0[bB][01]+(?:_[01]+)*n?/.source+"|"+/0[oO][0-7]+(?:_[0-7]+)*n?/.source+"|"+/0[xX][\dA-Fa-f]+(?:_[\dA-Fa-f]+)*n?/.source+"|"+/\d+(?:_\d+)*n/.source+"|"+/(?:\d+(?:_\d+)*(?:\.(?:\d+(?:_\d+)*)?)?|\.\d+(?:_\d+)*)(?:[Ee][+-]?\d+(?:_\d+)*)?/.source+")"+/(?![\w$])/.source),lookbehind:!0},operator:/--|\+\+|\*\*=?|=>|&&=?|\|\|=?|[!=]==|<<=?|>>>?=?|[-+*/%&|^!=<>]=?|\.{3}|\?\?=?|\?\.?|[~:]/}),Prism.languages.javascript["class-name"][0].pattern=/(\b(?:class|extends|implements|instanceof|interface|new)\s+)[\w.\\]+/,Prism.languages.insertBefore("javascript","keyword",{regex:{pattern:RegExp(/((?:^|[^$\w\xA0-\uFFFF."'\])\s]|\b(?:return|yield))\s*)/.source+/\//.source+"(?:"+/(?:\[(?:[^\]\\\r\n]|\\.)*\]|\\.|[^/\\\[\r\n])+\/[dgimyus]{0,7}/.source+"|"+/(?:\[(?:[^[\]\\\r\n]|\\.|\[(?:[^[\]\\\r\n]|\\.|\[(?:[^[\]\\\r\n]|\\.)*\])*\])*\]|\\.|[^/\\\[\r\n])+\/[dgimyus]{0,7}v[dgimyus]{0,7}/.source+")"+/(?=(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/)*(?:$|[\r\n,.;:})\]]|\/\/))/.source),lookbehind:!0,greedy:!0,inside:{"regex-source":{pattern:/^(\/)[\s\S]+(?=\/[a-z]*$)/,lookbehind:!0,alias:"language-regex",inside:Prism.languages.regex},"regex-delimiter":/^\/|\/$/,"regex-flags":/^[a-z]+$/}},"function-variable":{pattern:/#?(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*[=:]\s*(?:async\s*)?(?:\bfunction\b|(?:\((?:[^()]|\([^()]*\))*\)|(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*)\s*=>))/,alias:"function"},parameter:[{pattern:/(function(?:\s+(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*)?\s*\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\))/,lookbehind:!0,inside:Prism.languages.javascript},{pattern:/(^|[^$\w\xA0-\uFFFF])(?!\s)[_$a-z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*=>)/i,lookbehind:!0,inside:Prism.languages.javascript},{pattern:/(\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\)\s*=>)/,lookbehind:!0,inside:Prism.languages.javascript},{pattern:/((?:\b|\s|^)(?!(?:as|async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|enum|export|extends|finally|for|from|function|get|if|implements|import|in|instanceof|interface|let|new|null|of|package|private|protected|public|return|set|static|super|switch|this|throw|try|typeof|undefined|var|void|while|with|yield)(?![$\w\xA0-\uFFFF]))(?:(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*\s*)\(\s*|\]\s*\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\)\s*\{)/,lookbehind:!0,inside:Prism.languages.javascript}],constant:/\b[A-Z](?:[A-Z_]|\dx?)*\b/}),Prism.languages.insertBefore("javascript","string",{hashbang:{pattern:/^#!.*/,greedy:!0,alias:"comment"},"template-string":{pattern:/`(?:\\[\s\S]|\$\{(?:[^{}]|\{(?:[^{}]|\{[^}]*\})*\})+\}|(?!\$\{)[^\\`])*`/,greedy:!0,inside:{"template-punctuation":{pattern:/^`|`$/,alias:"string"},interpolation:{pattern:/((?:^|[^\\])(?:\\{2})*)\$\{(?:[^{}]|\{(?:[^{}]|\{[^}]*\})*\})+\}/,lookbehind:!0,inside:{"interpolation-punctuation":{pattern:/^\$\{|\}$/,alias:"punctuation"},rest:Prism.languages.javascript}},string:/[\s\S]+/}},"string-property":{pattern:/((?:^|[,{])[ \t]*)(["'])(?:\\(?:\r\n|[\s\S])|(?!\2)[^\\\r\n])*\2(?=\s*:)/m,lookbehind:!0,greedy:!0,alias:"property"}}),Prism.languages.insertBefore("javascript","operator",{"literal-property":{pattern:/((?:^|[,{])[ \t]*)(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*:)/m,lookbehind:!0,alias:"property"}}),Prism.languages.markup&&(Prism.languages.markup.tag.addInlined("script","javascript"),Prism.languages.markup.tag.addAttribute(/on(?:abort|blur|change|click|composition(?:end|start|update)|dblclick|error|focus(?:in|out)?|key(?:down|up)|load|mouse(?:down|enter|leave|move|out|over|up)|reset|resize|scroll|select|slotchange|submit|unload|wheel)/.source,"javascript")),Prism.languages.js=Prism.languages.javascript,function(){if(void 0!==Prism&&"undefined"!=typeof document){Element.prototype.matches||(Element.prototype.matches=Element.prototype.msMatchesSelector||Element.prototype.webkitMatchesSelector);var e={js:"javascript",py:"python",rb:"ruby",ps1:"powershell",psm1:"powershell",sh:"bash",bat:"batch",h:"c",tex:"latex"},t="data-src-status",n="loading",a="loaded",r="pre[data-src]:not(["+t+'="'+a+'"]):not(['+t+'="'+n+'"])';Prism.hooks.add("before-highlightall",(function(e){e.selector+=", "+r})),Prism.hooks.add("before-sanity-check",(function(s){var i=s.element;if(i.matches(r)){s.code="",i.setAttribute(t,n);var o=i.appendChild(document.createElement("CODE"));o.textContent="Loading…";var l=i.getAttribute("data-src"),u=s.language;if("none"===u){var g=(/\.(\w+)$/.exec(l)||[,"none"])[1];u=e[g]||g}Prism.util.setLanguage(o,u),Prism.util.setLanguage(i,u);var c=Prism.plugins.autoloader;c&&c.loadLanguages(u),function(e,t,n){var a=new XMLHttpRequest;a.open("GET",e,!0),a.onreadystatechange=function(){4==a.readyState&&(a.status<400&&a.responseText?t(a.responseText):a.status>=400?n("✖ Error "+a.status+" while fetching file: "+a.statusText):n("✖ Error: File does not exist or is empty"))},a.send(null)}(l,(function(e){i.setAttribute(t,a);var n=function(e){var t=/^\s*(\d+)\s*(?:(,)\s*(?:(\d+)\s*)?)?$/.exec(e||"");if(t){var n=Number(t[1]),a=t[2],r=t[3];return a?r?[n,Number(r)]:[n,void 0]:[n,n]}}(i.getAttribute("data-range"));if(n){var r=e.split(/\r\n?|\n/g),s=n[0],l=null==n[1]?r.length:n[1];s<0&&(s+=r.length),s=Math.max(0,Math.min(s-1,r.length)),l<0&&(l+=r.length),l=Math.max(0,Math.min(l,r.length)),e=r.slice(s,l).join("\n"),i.hasAttribute("data-start")||i.setAttribute("data-start",String(s+1))}o.textContent=e,Prism.highlightElement(o)}),(function(e){i.setAttribute(t,"failed"),o.textContent=e}))}})),Prism.plugins.fileHighlight={highlight:function(e){for(var t,n=(e||document).querySelectorAll(r),a=0;t=n[a++];)Prism.highlightElement(t)}};var s=!1;Prism.fileHighlight=function(){s||(console.warn("Prism.fileHighlight is deprecated. Use `Prism.plugins.fileHighlight.highlight` instead."),s=!0),Prism.plugins.fileHighlight.highlight.apply(this,arguments)}}}();
+//# sourceMappingURL=/sm/1f55244a569fc0911044b5e4725a97872b6d85b0662a3429a809bb62f713c381.map
+Prism.languages.go=Prism.languages.extend("clike",{string:{pattern:/(^|[^\\])"(?:\\.|[^"\\\r\n])*"|`[^`]*`/,lookbehind:!0,greedy:!0},keyword:/\b(?:break|case|chan|const|continue|default|defer|else|fallthrough|for|func|go(?:to)?|if|import|interface|map|package|range|return|select|struct|switch|type|var)\b/,boolean:/\b(?:_|false|iota|nil|true)\b/,number:[/\b0(?:b[01_]+|o[0-7_]+)i?\b/i,/\b0x(?:[a-f\d_]+(?:\.[a-f\d_]*)?|\.[a-f\d_]+)(?:p[+-]?\d+(?:_\d+)*)?i?(?!\w)/i,/(?:\b\d[\d_]*(?:\.[\d_]*)?|\B\.\d[\d_]*)(?:e[+-]?[\d_]+)?i?(?!\w)/i],operator:/[*\/%^!=]=?|\+[=+]?|-[=-]?|\|[=|]?|&(?:=|&|\^=?)?|>(?:>=?|=)?|<(?:<=?|=|-)?|:=|\.\.\./,builtin:/\b(?:append|bool|byte|cap|close|complex|complex(?:64|128)|copy|delete|error|float(?:32|64)|u?int(?:8|16|32|64)?|imag|len|make|new|panic|print(?:ln)?|real|recover|rune|string|uintptr)\b/}),Prism.languages.insertBefore("go","string",{char:{pattern:/'(?:\\.|[^'\\\r\n]){0,10}'/,greedy:!0}}),delete Prism.languages.go["class-name"];
+!function(e){e.languages.diff={coord:[/^(?:\*{3}|-{3}|\+{3}).*$/m,/^@@.*@@$/m,/^\d.*$/m]};var n={"deleted-sign":"-","deleted-arrow":"<","inserted-sign":"+","inserted-arrow":">",unchanged:" ",diff:"!"};Object.keys(n).forEach((function(a){var i=n[a],r=[];/^\w+$/.test(a)||r.push(/\w+/.exec(a)[0]),"diff"===a&&r.push("bold"),e.languages.diff[a]={pattern:RegExp("^(?:["+i+"].*(?:\r\n?|\n|(?![\\s\\S])))+","m"),alias:r,inside:{line:{pattern:/(.)(?=[\s\S]).*(?:\r\n?|\n)?/,lookbehind:!0},prefix:{pattern:/[\s\S]/,alias:/\w+/.exec(a)[0]}}}})),Object.defineProperty(e.languages.diff,"PREFIXES",{value:n})}(Prism);
+  </script>
+  <script>
+/* Deep Review — Prism initialization and line-number wrapping.
+ * Inlined into each generated HTML file by the beautify-review skill.
+ * Runs synchronously at the end of <body> — no event listeners.
+ *
+ * Prerequisite: a preceding <script> must set Prism.manual = true
+ * before the Prism core <script> loads.
+ */
+
+Prism.highlightAll();
+
+document.querySelectorAll('pre[data-start]').forEach(function(pre) {
+  var startLine = parseInt(pre.getAttribute('data-start'), 10) || 1;
+  var hlAttr = pre.getAttribute('data-line') || '';
+
+  /* Parse data-line into a Set of line numbers to highlight.
+   * Accepts comma-separated values: "75,76,77" or ranges: "75-84". */
+  var hlLines = new Set();
+  hlAttr.split(',').forEach(function(part) {
+    part = part.trim();
+    if (!part) return;
+    var m = part.match(/^(\d+)-(\d+)$/);
+    if (m) {
+      for (var i = parseInt(m[1], 10); i <= parseInt(m[2], 10); i++) hlLines.add(i);
+    } else {
+      hlLines.add(parseInt(part, 10));
+    }
+  });
+
+  var code = pre.querySelector('code');
+  if (!code) return;
+
+  var html = code.innerHTML;
+  var lines = html.split('\n');
+  /* Strip a trailing empty line that Prism sometimes leaves. */
+  if (lines.length > 0 && lines[lines.length - 1].trim() === '') lines.pop();
+
+  var wrapped = lines.map(function(line, idx) {
+    var lineNum = startLine + idx;
+    var cls = 'code-line' + (hlLines.has(lineNum) ? ' line-hl' : '');
+    return '<span class="' + cls + '">' + line + '</span>';
+  });
+
+  /* Join with '' (empty string) — NOT '\n'.
+   * Inside <pre>, newlines are literal whitespace. Since .code-line uses
+   * display: block, joining with '\n' produces double line spacing. */
+  code.innerHTML = wrapped.join('');
+  pre.style.counterReset = 'line ' + (startLine - 1);
+});
+
+/* GitHub reference tooltips — show title and state on hover for #N links.
+ * Links must have class="gh-ref" and data-title set by the generator. */
+document.querySelectorAll('a.gh-ref[data-title]').forEach(function(link) {
+  var tip = null;
+
+  link.addEventListener('mouseenter', function() {
+    if (tip) return;
+    tip = document.createElement('div');
+    tip.className = 'gh-tooltip';
+
+    var state = link.getAttribute('data-state') || '';
+    var type = link.getAttribute('data-type') || 'issue';
+    var label = state.charAt(0).toUpperCase() + state.slice(1).toLowerCase();
+
+    var pill = document.createElement('span');
+    pill.className = 'gh-tooltip-state gh-state-' + state;
+    pill.textContent = label + (type === 'pr' ? ' PR' : '');
+
+    var title = document.createElement('span');
+    title.className = 'gh-tooltip-title';
+    title.textContent = link.getAttribute('data-title');
+
+    tip.appendChild(pill);
+    tip.appendChild(title);
+    document.body.appendChild(tip);
+
+    var rect = link.getBoundingClientRect();
+    var tw = tip.offsetWidth;
+    var th = tip.offsetHeight;
+    var left = rect.left + window.scrollX;
+    var top = rect.top + window.scrollY - th - 8;
+
+    if (left + tw > window.innerWidth - 12) left = window.innerWidth - tw - 12;
+    if (left < 4) left = 4;
+    if (top < window.scrollY + 4) top = rect.bottom + window.scrollY + 8;
+
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+    tip.style.opacity = '1';
+  });
+
+  link.addEventListener('mouseleave', function() {
+    if (tip) { tip.remove(); tip = null; }
+  });
+});
+
+  </script>
+</body>
+</html>
