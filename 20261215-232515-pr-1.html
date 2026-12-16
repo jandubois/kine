@@ -243,6 +243,12 @@ details.fold .code-file-header { margin-top: 0; border-radius: 0; }
     <p>The PR makes <code>SQLLog.currentRev</code> monotonic at both update sites, which fixes the race in <a href="https://github.com/jandubois/kine/issues/890" class="gh-ref">#890</a> and the shared-database lag. But master&#39;s <code>Append</code> reset <code>currentRev</code> to 0 after a lost conditional insert, and <code>Create</code>&#39;s conflict path relied on that reset to read a fresh revision from the database. Without it, <code>Put</code> on a key that another kine server just wrote can report success without storing the value. A two-branch fix in <code>Create</code> closes the hole, and three tests cover the gaps.</p>
     </div>
     <hr>
+    <h2 id="code-changed-since-this-review">Code changed since this review <a href="#code-changed-since-this-review" class="pilcrow">&#182;</a></h2>
+
+    <div class="card card-neutral">
+    <p>The findings below cite <a href="https://github.com/jandubois/kine/commit/d651eba"><code>d651eba</code></a>. Their fixes were amended into that commit, now <a href="https://github.com/jandubois/kine/commit/476b59a"><code>476b59a</code></a>, so the cited lines and patches no longer match the branch.</p>
+    </div>
+    <hr>
     <h2 id="critical-issues" class="section-critical">Critical Issues <a href="#critical-issues" class="pilcrow">&#182;</a></h2>
 
     <div class="card card-critical">
@@ -496,6 +502,7 @@ index c72dcda..373755f 100644
 +	}
 +}</code></pre>
       </details>
+    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/jandubois/kine/commit/476b59a"><code>476b59a</code></a> with the patch above. The recreate branch&#39;s comment says it reads the database&#39;s current revision, since the read returns the store head, not the key&#39;s revision.</p>
     </div>
     <div class="card card-important" data-file="pkg/logstructured/sqllog/sql.go">
       <div class="finding-title" id="I2">
@@ -699,6 +706,7 @@ index 0000000..ba3d6e0
 +	}
 +}</code></pre>
       </details>
+    <p><strong>Outcome:</strong> Test written in <a href="https://github.com/jandubois/kine/commit/476b59a"><code>476b59a</code></a> as <code>pkg/drivers/sqlite/current_rev_test.go</code>, in place of the patch above. The patch&#39;s test caught the reverted hunk only because three writes landed inside one 10 ms poll tick. The new test holds the poll loop&#39;s query with a dialect wrapper and writes the other server&#39;s row with a raw <code>Insert</code>, so it fails every time the hunk is reverted.</p>
     </div>
     <div class="card card-important" data-file="pkg/logstructured/sqllog/sql.go">
       <div class="finding-title" id="I3">
@@ -838,6 +846,7 @@ index bb7a753..a6a126b 100644
  
  func BenchmarkRowsToEvents(b *testing.B) {</code></pre>
       </details>
+    <p><strong>Outcome:</strong> Test written in <a href="https://github.com/jandubois/kine/commit/476b59a"><code>476b59a</code></a> with the patch above.</p>
     </div>
     <hr>
     <h2 id="suggestions" class="section-suggestion">Suggestions <a href="#suggestions" class="pilcrow">&#182;</a></h2>
@@ -892,6 +901,7 @@ func (s *SQLLog) advanceCurrentRev(rev int64) {
 -// advanceCurrentRev raises currentRev to rev, unless another insert or the
 -// poll loop has already moved it past rev.
 +// advanceCurrentRev raises currentRev to rev but never lowers it.</code></pre>
+    <p><strong>Outcome:</strong> Fixed in <a href="https://github.com/jandubois/kine/commit/476b59a"><code>476b59a</code></a> as proposed.</p>
     </div>
     <hr>
     <h2 id="design-observations" class="section-design">Design Observations <a href="#design-observations" class="pilcrow">&#182;</a></h2>
@@ -899,8 +909,8 @@ func (s *SQLLog) advanceCurrentRev(rev int64) {
     <div class="card card-design">
     <h3 id="concerns">Concerns <a href="#concerns" class="pilcrow">&#182;</a></h3>
     <ul>
-      <li><strong>(future)</strong> <code>startWatch</code> starts the poll cursor at the database head (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql.go#L506"><code>pkg/logstructured/sqllog/sql.go:506</code></a>, <code>:532</code>) but leaves <code>currentRev</code> at whatever it cached before, and an empty batch skips the advance (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql.go#L603-L605"><code>sql.go:603-605</code></a>). So <code>CurrentRevision</code> stays below the cursor until another row arrives. Master behaves the same. Calling <code>s.advanceCurrentRev(pollStart)</code> in <code>startWatch</code> would fix that. <span class="pill pill-codex">Codex GPT 6.3 Astra</span></li>
-      <li><strong>(future)</strong> <code>Put</code> ignores the result of its conditional update (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/server/put.go#L35"><code>pkg/server/put.go:35</code></a>). So if another client writes the key between <code>Put</code>&#39;s <code>Get</code> and <code>Update</code>, <code>Put</code> still reports success without storing its value. Master has the same race. I1&#39;s fix only shrinks the window back to master&#39;s. <span class="pill pill-codex">Codex GPT 6.3 Astra</span></li>
+      <li><strong>(future)</strong> <code>startWatch</code> starts the poll cursor at the database head (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql.go#L506"><code>pkg/logstructured/sqllog/sql.go:506</code></a>, <code>:532</code>) but leaves <code>currentRev</code> at whatever it cached before, and an empty batch skips the advance (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/logstructured/sqllog/sql.go#L603-L605"><code>sql.go:603-605</code></a>). So <code>CurrentRevision</code> stays below the cursor until another row arrives. Master behaves the same. Calling <code>s.advanceCurrentRev(pollStart)</code> in <code>startWatch</code> would fix that. <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <strong>Outcome:</strong> Fixed in <a href="https://github.com/jandubois/kine/commit/476b59a"><code>476b59a</code></a>: <code>startWatch</code> raises <code>currentRev</code> to <code>pollStart</code>, and <code>TestWatchReportsDatabaseRevision</code> tests it.</li>
+      <li><strong>(future)</strong> <code>Put</code> ignores the result of its conditional update (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/pkg/server/put.go#L35"><code>pkg/server/put.go:35</code></a>). So if another client writes the key between <code>Put</code>&#39;s <code>Get</code> and <code>Update</code>, <code>Put</code> still reports success without storing its value. Master has the same race. I1&#39;s fix only shrinks the window back to master&#39;s. <span class="pill pill-codex">Codex GPT 6.3 Astra</span> <strong>Outcome:</strong> Declined for this PR; it goes upstream as its own issue.</li>
     </ul>
     <h3 id="strengths">Strengths <a href="#strengths" class="pilcrow">&#182;</a></h3>
     <ul>
@@ -926,7 +936,9 @@ func (s *SQLLog) advanceCurrentRev(rev int64) {
 
     <div class="card card-neutral">
     <p>Once I1&#39;s fix is in, the commit body needs a sentence on why <code>Create</code> changed. A lost insert no longer resets the cached revision, so the conflict path now takes its revision from its own database read.</p>
+    <p><strong>Outcome:</strong> The amended commit message explains the <code>Create</code> change.</p>
     <p>The PR body&#39;s PostgreSQL probe and its round counts are there only because the <code>poll()</code> hunk lacks an in-tree test. Once you add I2&#39;s test, that <code>&lt;details&gt;</code> block and its paragraph can shrink to one sentence naming the test. That also keeps the PR body within CONTRIBUTING.md&#39;s rule against large AI-generated PRs (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/CONTRIBUTING.md#L21-L22"><code>CONTRIBUTING.md:21-22</code></a>). <span class="pill pill-claude">Claude Opus 5.5</span></p>
+    <p><strong>Outcome:</strong> Pending: the PR body will name <code>TestPollAdvancesCurrentRev</code> and drop the probe with the next push.</p>
     <p>S1 covers the inline comments. <code>docs/flow.md</code> doesn&#39;t describe <code>currentRev</code>, so the user-facing docs don&#39;t need changes.</p>
     </div>
     <hr>
