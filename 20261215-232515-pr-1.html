@@ -938,7 +938,7 @@ func (s *SQLLog) advanceCurrentRev(rev int64) {
     <p>Once I1&#39;s fix is in, the commit body needs a sentence on why <code>Create</code> changed. A lost insert no longer resets the cached revision, so the conflict path now takes its revision from its own database read.</p>
     <p><strong>Outcome:</strong> The amended commit message explains the <code>Create</code> change.</p>
     <p>The PR body&#39;s PostgreSQL probe and its round counts are there only because the <code>poll()</code> hunk lacks an in-tree test. Once you add I2&#39;s test, that <code>&lt;details&gt;</code> block and its paragraph can shrink to one sentence naming the test. That also keeps the PR body within CONTRIBUTING.md&#39;s rule against large AI-generated PRs (<a href="https://github.com/jandubois/kine/blob/d651eba1487fdab88a08cdaafbffb8276fd60de6/CONTRIBUTING.md#L21-L22"><code>CONTRIBUTING.md:21-22</code></a>). <span class="pill pill-claude">Claude Opus 5.5</span></p>
-    <p><strong>Outcome:</strong> Pending: the PR body will name <code>TestPollAdvancesCurrentRev</code> and drop the probe with the next push.</p>
+    <p><strong>Outcome:</strong> Fixed: PR #1&#39;s body names the new tests and no longer has the PostgreSQL probe.</p>
     <p>S1 covers the inline comments. <code>docs/flow.md</code> doesn&#39;t describe <code>currentRev</code>, so the user-facing docs don&#39;t need changes.</p>
     </div>
     <hr>
